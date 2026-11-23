@@ -1,5 +1,5 @@
 {
- "last_run": "2026-11-16T15:48:03Z",
+ "last_run": "2026-11-23T18:09:54Z",
  "offline": false,
  "resolvers": [
   {
@@ -27,8 +27,6 @@
    "status": "open"
   }
  ],
- "stale_now": [
-  "worldbank:USA:IT.NET.BBND.P2"
- ],
+ "stale_now": [],
  "stale_over_28_days": []
 }
