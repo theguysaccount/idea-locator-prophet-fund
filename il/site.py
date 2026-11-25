@@ -257,6 +257,7 @@ def layout(pg, title, description, body, og_image=None, jsonld=None, noindex=Fal
     for ld in lds:
         head.append('<script type="application/ld+json">%s</script>'
                     % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
+    head.append('<script defer src="https://rsio.org/vital.js" data-site="prophetventures.org"></script>')
     head.append("</head>")
     nav = "".join('<a href="%s"%s>%s</a>' % (pg.u(p), ' aria-current="page"' if p == pg.path else "", esc(n))
                   for p, n in NAV)
@@ -1108,6 +1109,37 @@ def build(out=None, today=None, quiet=False, ledger_path=None):
     sm.append("</urlset>")
     write(ctx, "sitemap.xml", "\n".join(sm) + "\n")
     write(ctx, "robots.txt", "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % ctx.base)
+    llms_lines = [
+        "# %s (prophetventures.org)" % SITE_NAME,
+        "",
+        "> Ripeness board tracking which dead startup categories have become viable again, backed by a public, dated, hash-chained call ledger.",
+        "",
+        "Idea Locator applies a two-variable ripeness rule (capital burned proving demand x how far the killing constraint has moved, with explicit abstention) across %d startup categories, refreshed from public sources (FRED, World Bank, OWID, Federal Register, ClinicalTrials.gov)." % len(cats),
+        "",
+        "## Core Pages",
+        "- [Ripeness Board](%s/): Full index of live, historical, and myth-check categories." % ctx.base,
+        "- [Dated Call Ledger](%s/calls/): Append-only, hash-chained falsifiable calls and Brier scores." % ctx.base,
+        "- [Re-look Screen](%s/relook/): Match startup descriptions against tracked dead categories." % ctx.base,
+        "- [Regulatory & Trial Calendar](%s/calendar/): Federal Register documents and clinical trial milestones." % ctx.base,
+        "- [Graveyard Index](%s/graveyard/): Documented startup failures proving historical demand." % ctx.base,
+        "- [Slip Corpus](%s/slips/): Empirical schedule slippage across infrastructure and regulatory commitments." % ctx.base,
+        "- [Method](%s/method/): How the ripeness rule was backtested and where it failed." % ctx.base,
+        "- [About & Data](%s/about/): Governance, license (CC BY 4.0 content, MIT code), and data downloads." % ctx.base,
+        "",
+        "## Machine-Readable Data",
+        "- Board JSON: %s/data/board.json" % ctx.base,
+        "- Re-look JSON: %s/data/relook.json" % ctx.base,
+        "- Graveyard CSV: %s/data/graveyard.csv" % ctx.base,
+        "- Slip Corpus CSV: %s/data/slips.csv" % ctx.base,
+        "- Hash-Chained Ledger JSONL: %s/ledger/chain.jsonl" % ctx.base,
+        "- Sitemap: %s/sitemap.xml" % ctx.base,
+        "",
+        "## Live Tracked Categories",
+    ]
+    for c in cats:
+        if c["kind"] == "live":
+            llms_lines.append("- [%s](%s/category/%s/) (%s): %s" % (c["name"], ctx.base, c["slug"], c["_verdict"], c["question"]))
+    write(ctx, "llms.txt", "\n".join(llms_lines) + "\n")
     write(ctx, "urls.txt", "\n".join(u for u, _ in ctx.urls) + "\n")
     write(ctx, ".nojekyll", "")
     if not quiet:
