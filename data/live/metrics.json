@@ -1,7 +1,7 @@
 {
  "fred:APU000072610": {
   "status": "ok",
-  "fetched": "2026-11-30T19:14:05Z",
+  "fetched": "2026-12-07T19:34:05Z",
   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=APU000072610",
   "points": [
    [
@@ -2304,7 +2304,7 @@
  },
  "fred:FEDFUNDS": {
   "status": "ok",
-  "fetched": "2026-11-30T19:14:06Z",
+  "fetched": "2026-12-07T19:34:05Z",
   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS",
   "points": [
    [
@@ -5778,12 +5778,16 @@
    [
     "2026-10-01",
     "3.88"
+   ],
+   [
+    "2026-11-01",
+    "3.88"
    ]
   ]
  },
  "fred:PCU484121484121": {
   "status": "ok",
-  "fetched": "2026-11-30T19:14:06Z",
+  "fetched": "2026-12-07T19:34:05Z",
   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCU484121484121",
   "points": [
    [
@@ -6890,7 +6894,7 @@
  },
  "owid:cost-of-sequencing-a-full-human-genome:cost_per_genome:World": {
   "status": "ok",
-  "fetched": "2026-11-30T19:14:07Z",
+  "fetched": "2026-12-07T19:34:06Z",
   "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome.csv?v=1&csvType=full&useColumnShortNames=true",
   "points": [
    [
@@ -6985,7 +6989,7 @@
  },
  "owid:electric-car-sales:ev_sales:World": {
   "status": "ok",
-  "fetched": "2026-11-30T19:14:08Z",
+  "fetched": "2026-12-07T19:34:06Z",
   "url": "https://ourworldindata.org/grapher/electric-car-sales.csv?v=1&csvType=full&useColumnShortNames=true",
   "points": [
    [
@@ -7056,7 +7060,7 @@
  },
  "worldbank:USA:IT.NET.BBND.P2": {
   "status": "ok",
-  "fetched": "2026-11-30T19:14:08Z",
+  "fetched": "2026-12-07T19:34:12Z",
   "url": "https://api.worldbank.org/v2/country/USA/indicator/IT.NET.BBND.P2?format=json&per_page=200",
   "points": [
    [

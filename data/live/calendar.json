@@ -1,8 +1,31 @@
 {
  "status": "ok",
- "fetched": "2026-11-30T19:14:14Z",
+ "fetched": "2026-12-07T19:34:18Z",
  "errors": [],
  "items": [
+  {
+   "document_number": "2026-24698",
+   "title": "AP1000 Design Certification Renewal; Withdrawal",
+   "type": "Rule",
+   "action": "Direct final rule and issuance of environmental assessment; withdrawal.",
+   "agencies": [
+    "Nuclear Regulatory Commission"
+   ],
+   "publication_date": "2026-12-04",
+   "effective_on": "2026-12-04",
+   "comments_close_on": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/12/04/2026-24698/ap1000-design-certification-renewal-withdrawal",
+   "rins": [
+    "3150-AL70"
+   ],
+   "dockets": [
+    "NRC-2026-2377"
+   ],
+   "significant": null,
+   "categories": [
+    "advanced-nuclear-smr"
+   ]
+  },
   {
    "document_number": "2026-24140",
    "title": "Federal Motor Vehicle Safety Standards: Automatic Emergency Braking Systems for Light Vehicles",
@@ -1287,29 +1310,6 @@
    ]
   },
   {
-   "document_number": "2026-04823",
-   "title": "Fee Schedules; Fee Recovery for Fiscal Year 2026",
-   "type": "Proposed Rule",
-   "action": "Proposed rule.",
-   "agencies": [
-    "Nuclear Regulatory Commission"
-   ],
-   "publication_date": "2026-03-12",
-   "effective_on": null,
-   "comments_close_on": "2026-04-13",
-   "html_url": "https://www.federalregister.gov/documents/2026/03/12/2026-04823/fee-schedules-fee-recovery-for-fiscal-year-2026",
-   "rins": [
-    "3150-AL12"
-   ],
-   "dockets": [
-    "NRC-2023-0212"
-   ],
-   "significant": true,
-   "categories": [
-    "advanced-nuclear-smr"
-   ]
-  },
-  {
    "document_number": "2026-04797",
    "title": "Medicare and Medicaid Programs; CY 2026 Payment Policies Under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies; Medicare Shared Savings Program Requirements; and Medicare Prescription Drug Inflation Rebate Program; Correction",
    "type": "Rule",
@@ -1812,31 +1812,473 @@
   }
  ],
  "by_category": {
-  "driverless-trucking": [
+  "advanced-nuclear-smr": [
    {
-    "document_number": "2026-19964",
-    "title": "The Safer Affordable Fuel-Efficient (SAFE) Vehicles Rule III for Model Years 2022 to 2031 Passenger Cars and Light Trucks",
+    "document_number": "2026-23343",
+    "title": "Advisory Committee on Reactor Safeguards Functions",
+    "type": "Rule",
+    "action": "Direct final rule.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-11-17",
+    "effective_on": "2027-02-01",
+    "comments_close_on": "2026-12-17",
+    "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23343/advisory-committee-on-reactor-safeguards-functions",
+    "rins": [
+     "3150-AL43"
+    ],
+    "dockets": [
+     "NRC-2025-0974"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-23342",
+    "title": "Advisory Committee on Reactor Safeguards Functions",
+    "type": "Proposed Rule",
+    "action": "Proposed rule.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-11-17",
+    "effective_on": null,
+    "comments_close_on": "2026-12-17",
+    "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23342/advisory-committee-on-reactor-safeguards-functions",
+    "rins": [
+     "3150-AL43"
+    ],
+    "dockets": [
+     "NRC-2025-0974"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-24698",
+    "title": "AP1000 Design Certification Renewal; Withdrawal",
+    "type": "Rule",
+    "action": "Direct final rule and issuance of environmental assessment; withdrawal.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-12-04",
+    "effective_on": "2026-12-04",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/12/04/2026-24698/ap1000-design-certification-renewal-withdrawal",
+    "rins": [
+     "3150-AL70"
+    ],
+    "dockets": [
+     "NRC-2026-2377"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-22443",
+    "title": "Streamlining Contested Adjudications in Licensing Proceedings",
     "type": "Rule",
     "action": "Final rule.",
     "agencies": [
-     "Transportation Department",
-     "National Highway Traffic Safety Administration"
+     "Nuclear Regulatory Commission"
     ],
-    "publication_date": "2026-09-30",
-    "effective_on": "2026-11-30",
+    "publication_date": "2026-11-03",
+    "effective_on": "2026-12-03",
     "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/09/30/2026-19964/the-safer-affordable-fuel-efficient-safe-vehicles-rule-iii-for-model-years-2022-to-2031-passenger",
+    "html_url": "https://www.federalregister.gov/documents/2026/11/03/2026-22443/streamlining-contested-adjudications-in-licensing-proceedings",
     "rins": [
-     "2127-AM76"
+     "3150-AL58"
     ],
     "dockets": [
-     "NHTSA-2025-0491"
+     "NRC-2025-1501"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-21801",
+    "title": "NRC Reviews of Reactor Designs Previously Authorized by U.S. Department of Energy or Department of War",
+    "type": "Rule",
+    "action": "Final rule.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-10-26",
+    "effective_on": "2026-11-25",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/10/26/2026-21801/nrc-reviews-of-reactor-designs-previously-authorized-by-us-department-of-energy-or-department-of-war",
+    "rins": [
+     "3150-AL60"
+    ],
+    "dockets": [
+     "NRC-2025-1503"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-19568",
+    "title": "Regulatory Enhancements for Reactor Licensing, Decommissioning, and Operational Oversight",
+    "type": "Proposed Rule",
+    "action": "Proposed rule and draft regulatory guides; request for comment.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-09-24",
+    "effective_on": null,
+    "comments_close_on": "2026-11-09",
+    "html_url": "https://www.federalregister.gov/documents/2026/09/24/2026-19568/regulatory-enhancements-for-reactor-licensing-decommissioning-and-operational-oversight",
+    "rins": [
+     "3150-AL45"
+    ],
+    "dockets": [
+     "PRM-50-110, PRM-50-116, NRC-2025-1138, NRC-2020-0036, NRC-2018-0201, and NRC-2015-0028"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-18504",
+    "title": "In Situ Recovery Monitoring and Decommissioning Timeliness",
+    "type": "Proposed Rule",
+    "action": "Proposed rule and draft guidance; request for comment.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-09-10",
+    "effective_on": null,
+    "comments_close_on": "2026-10-13",
+    "html_url": "https://www.federalregister.gov/documents/2026/09/10/2026-18504/in-situ-recovery-monitoring-and-decommissioning-timeliness",
+    "rins": [
+     "3150-AL48"
+    ],
+    "dockets": [
+     "NRC-2025-1204"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-15213",
+    "title": "Risk-Informed, Technology-Inclusive Regulatory Framework for Advanced Reactors; Correction",
+    "type": "Rule",
+    "action": "Correcting amendments.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-07-28",
+    "effective_on": "2026-07-28",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/07/28/2026-15213/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors-correction",
+    "rins": [
+     "3150-AK31"
+    ],
+    "dockets": [
+     "NRC-2019-0062"
     ],
     "significant": true,
     "categories": [
-     "driverless-trucking"
+     "advanced-nuclear-smr"
     ]
    },
+   {
+    "document_number": "2026-14341",
+    "title": "Modernizing Reactor Licensing, Safety Oversight, and Siting Practices",
+    "type": "Proposed Rule",
+    "action": "Proposed rule and guidance; request for comment.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-07-16",
+    "effective_on": null,
+    "comments_close_on": "2026-08-31",
+    "html_url": "https://www.federalregister.gov/documents/2026/07/16/2026-14341/modernizing-reactor-licensing-safety-oversight-and-siting-practices",
+    "rins": [
+     "3150-AL44"
+    ],
+    "dockets": [
+     "NRC-2025-0975"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-14208",
+    "title": "Reforming and Modernizing the NRC's Radiation Protection Framework",
+    "type": "Proposed Rule",
+    "action": "Proposed rule.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-07-15",
+    "effective_on": null,
+    "comments_close_on": "2026-08-31",
+    "html_url": "https://www.federalregister.gov/documents/2026/07/15/2026-14208/reforming-and-modernizing-the-nrcs-radiation-protection-framework",
+    "rins": [
+     "3150-AL47"
+    ],
+    "dockets": [
+     "NRC-2025-1140"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-13687",
+    "title": "Implementation of the National Environmental Policy Act",
+    "type": "Proposed Rule",
+    "action": "Proposed rule.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-07-07",
+    "effective_on": null,
+    "comments_close_on": "2026-08-21",
+    "html_url": "https://www.federalregister.gov/documents/2026/07/07/2026-13687/implementation-of-the-national-environmental-policy-act",
+    "rins": [
+     "3150-AL38"
+    ],
+    "dockets": [
+     "NRC-2025-0478"
+    ],
+    "significant": true,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-13302",
+    "title": "Integrated Low-Level Radioactive Waste Disposal",
+    "type": "Proposed Rule",
+    "action": "Proposed rule and draft guidance; public meeting; request for comment.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-07-01",
+    "effective_on": null,
+    "comments_close_on": "2026-08-17",
+    "html_url": "https://www.federalregister.gov/documents/2026/07/01/2026-13302/integrated-low-level-radioactive-waste-disposal",
+    "rins": [
+     "3150-AI92"
+    ],
+    "dockets": [
+     "NRC-2011-0012, NRC-2015-0003, and NRC-2017-0081"
+    ],
+    "significant": false,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-12989",
+    "title": "Modernizing Security Requirements",
+    "type": "Proposed Rule",
+    "action": "Proposed rule and draft guidance; request for comment.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-06-26",
+    "effective_on": null,
+    "comments_close_on": "2026-07-27",
+    "html_url": "https://www.federalregister.gov/documents/2026/06/26/2026-12989/modernizing-security-requirements",
+    "rins": [
+     "3150-AL53"
+    ],
+    "dockets": [
+     "PRM-26-4",
+     "PRM-26-7",
+     "PRM-26-8",
+     "NRC-2012-0079",
+     "and NRC-2025-1303"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-12702",
+    "title": "Modernizing Materials Licensing",
+    "type": "Proposed Rule",
+    "action": "Proposed rule.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-06-24",
+    "effective_on": null,
+    "comments_close_on": "2026-08-10",
+    "html_url": "https://www.federalregister.gov/documents/2026/06/24/2026-12702/modernizing-materials-licensing",
+    "rins": [
+     "3150-AL56"
+    ],
+    "dockets": [
+     "NRC-2025-1370"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-12067",
+    "title": "Fee Schedules; Fee Recovery for Fiscal Year 2026",
+    "type": "Rule",
+    "action": "Final rule.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-06-16",
+    "effective_on": "2026-08-17",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/06/16/2026-12067/fee-schedules-fee-recovery-for-fiscal-year-2026",
+    "rins": [
+     "3150-AL12"
+    ],
+    "dockets": [
+     "NRC-2023-0212"
+    ],
+    "significant": true,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-08550",
+    "title": "Licensing Requirements for Microreactors and Other Reactors With Comparable Risk Profiles",
+    "type": "Proposed Rule",
+    "action": "Proposed rule; guidance; and request for comment.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-05-01",
+    "effective_on": null,
+    "comments_close_on": "2026-06-15",
+    "html_url": "https://www.federalregister.gov/documents/2026/05/01/2026-08550/licensing-requirements-for-microreactors-and-other-reactors-with-comparable-risk-profiles",
+    "rins": [
+     "3150-AL36"
+    ],
+    "dockets": [
+     "NRC-2025-0379"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-08015",
+    "title": "Generic Environmental Impact Statement for Licensing of New Nuclear Reactors",
+    "type": "Rule",
+    "action": "Final rule.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-04-24",
+    "effective_on": "2026-05-26",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08015/generic-environmental-impact-statement-for-licensing-of-new-nuclear-reactors",
+    "rins": [
+     "3150-AK55"
+    ],
+    "dockets": [
+     "NRC-2020-0101"
+    ],
+    "significant": true,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-07090",
+    "title": "Risk-Informed, Technology-Inclusive Regulatory Framework for Advanced Reactors; Correction",
+    "type": "Rule",
+    "action": "Final rule; correction.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-04-13",
+    "effective_on": "2026-04-29",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/04/13/2026-07090/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors-correction",
+    "rins": [
+     "3150-AK31"
+    ],
+    "dockets": [
+     "NRC-2019-0062"
+    ],
+    "significant": true,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-06049",
+    "title": "Categorical Exclusions From Environmental Review",
+    "type": "Rule",
+    "action": "Final rule.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-03-30",
+    "effective_on": "2026-04-29",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/03/30/2026-06049/categorical-exclusions-from-environmental-review",
+    "rins": [
+     "3150-AK54"
+    ],
+    "dockets": [
+     "NRC-2018-0300"
+    ],
+    "significant": false,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-06048",
+    "title": "Risk-Informed, Technology-Inclusive Regulatory Framework for Advanced Reactors",
+    "type": "Rule",
+    "action": "Final rule.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-03-30",
+    "effective_on": "2026-04-29",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors",
+    "rins": [
+     "3150-AK31"
+    ],
+    "dockets": [
+     "NRC-2019-0062"
+    ],
+    "significant": true,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   }
+  ],
+  "driverless-trucking": [
    {
     "document_number": "2026-23239",
     "title": "Federal Motor Vehicle Safety Standards; Modernization of FMVSS No. 108 To Accommodate ADS-Equipped Vehicles",
@@ -1971,6 +2413,30 @@
      "Docket No. NHTSA-2026-1618"
     ],
     "significant": null,
+    "categories": [
+     "driverless-trucking"
+    ]
+   },
+   {
+    "document_number": "2026-19964",
+    "title": "The Safer Affordable Fuel-Efficient (SAFE) Vehicles Rule III for Model Years 2022 to 2031 Passenger Cars and Light Trucks",
+    "type": "Rule",
+    "action": "Final rule.",
+    "agencies": [
+     "Transportation Department",
+     "National Highway Traffic Safety Administration"
+    ],
+    "publication_date": "2026-09-30",
+    "effective_on": "2026-11-30",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/09/30/2026-19964/the-safer-affordable-fuel-efficient-safe-vehicles-rule-iii-for-model-years-2022-to-2031-passenger",
+    "rins": [
+     "2127-AM76"
+    ],
+    "dockets": [
+     "NHTSA-2025-0491"
+    ],
+    "significant": true,
     "categories": [
      "driverless-trucking"
     ]
@@ -2471,472 +2937,6 @@
     "significant": false,
     "categories": [
      "evtol-air-taxis"
-    ]
-   }
-  ],
-  "advanced-nuclear-smr": [
-   {
-    "document_number": "2026-22443",
-    "title": "Streamlining Contested Adjudications in Licensing Proceedings",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-11-03",
-    "effective_on": "2026-12-03",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/11/03/2026-22443/streamlining-contested-adjudications-in-licensing-proceedings",
-    "rins": [
-     "3150-AL58"
-    ],
-    "dockets": [
-     "NRC-2025-1501"
-    ],
-    "significant": null,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-23343",
-    "title": "Advisory Committee on Reactor Safeguards Functions",
-    "type": "Rule",
-    "action": "Direct final rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-11-17",
-    "effective_on": "2027-02-01",
-    "comments_close_on": "2026-12-17",
-    "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23343/advisory-committee-on-reactor-safeguards-functions",
-    "rins": [
-     "3150-AL43"
-    ],
-    "dockets": [
-     "NRC-2025-0974"
-    ],
-    "significant": null,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-23342",
-    "title": "Advisory Committee on Reactor Safeguards Functions",
-    "type": "Proposed Rule",
-    "action": "Proposed rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-11-17",
-    "effective_on": null,
-    "comments_close_on": "2026-12-17",
-    "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23342/advisory-committee-on-reactor-safeguards-functions",
-    "rins": [
-     "3150-AL43"
-    ],
-    "dockets": [
-     "NRC-2025-0974"
-    ],
-    "significant": null,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-21801",
-    "title": "NRC Reviews of Reactor Designs Previously Authorized by U.S. Department of Energy or Department of War",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-10-26",
-    "effective_on": "2026-11-25",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/10/26/2026-21801/nrc-reviews-of-reactor-designs-previously-authorized-by-us-department-of-energy-or-department-of-war",
-    "rins": [
-     "3150-AL60"
-    ],
-    "dockets": [
-     "NRC-2025-1503"
-    ],
-    "significant": null,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-19568",
-    "title": "Regulatory Enhancements for Reactor Licensing, Decommissioning, and Operational Oversight",
-    "type": "Proposed Rule",
-    "action": "Proposed rule and draft regulatory guides; request for comment.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-09-24",
-    "effective_on": null,
-    "comments_close_on": "2026-11-09",
-    "html_url": "https://www.federalregister.gov/documents/2026/09/24/2026-19568/regulatory-enhancements-for-reactor-licensing-decommissioning-and-operational-oversight",
-    "rins": [
-     "3150-AL45"
-    ],
-    "dockets": [
-     "PRM-50-110, PRM-50-116, NRC-2025-1138, NRC-2020-0036, NRC-2018-0201, and NRC-2015-0028"
-    ],
-    "significant": null,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-18504",
-    "title": "In Situ Recovery Monitoring and Decommissioning Timeliness",
-    "type": "Proposed Rule",
-    "action": "Proposed rule and draft guidance; request for comment.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-09-10",
-    "effective_on": null,
-    "comments_close_on": "2026-10-13",
-    "html_url": "https://www.federalregister.gov/documents/2026/09/10/2026-18504/in-situ-recovery-monitoring-and-decommissioning-timeliness",
-    "rins": [
-     "3150-AL48"
-    ],
-    "dockets": [
-     "NRC-2025-1204"
-    ],
-    "significant": null,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-15213",
-    "title": "Risk-Informed, Technology-Inclusive Regulatory Framework for Advanced Reactors; Correction",
-    "type": "Rule",
-    "action": "Correcting amendments.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-07-28",
-    "effective_on": "2026-07-28",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/07/28/2026-15213/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors-correction",
-    "rins": [
-     "3150-AK31"
-    ],
-    "dockets": [
-     "NRC-2019-0062"
-    ],
-    "significant": true,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-14341",
-    "title": "Modernizing Reactor Licensing, Safety Oversight, and Siting Practices",
-    "type": "Proposed Rule",
-    "action": "Proposed rule and guidance; request for comment.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-07-16",
-    "effective_on": null,
-    "comments_close_on": "2026-08-31",
-    "html_url": "https://www.federalregister.gov/documents/2026/07/16/2026-14341/modernizing-reactor-licensing-safety-oversight-and-siting-practices",
-    "rins": [
-     "3150-AL44"
-    ],
-    "dockets": [
-     "NRC-2025-0975"
-    ],
-    "significant": null,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-14208",
-    "title": "Reforming and Modernizing the NRC's Radiation Protection Framework",
-    "type": "Proposed Rule",
-    "action": "Proposed rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-07-15",
-    "effective_on": null,
-    "comments_close_on": "2026-08-31",
-    "html_url": "https://www.federalregister.gov/documents/2026/07/15/2026-14208/reforming-and-modernizing-the-nrcs-radiation-protection-framework",
-    "rins": [
-     "3150-AL47"
-    ],
-    "dockets": [
-     "NRC-2025-1140"
-    ],
-    "significant": null,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-13687",
-    "title": "Implementation of the National Environmental Policy Act",
-    "type": "Proposed Rule",
-    "action": "Proposed rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-07-07",
-    "effective_on": null,
-    "comments_close_on": "2026-08-21",
-    "html_url": "https://www.federalregister.gov/documents/2026/07/07/2026-13687/implementation-of-the-national-environmental-policy-act",
-    "rins": [
-     "3150-AL38"
-    ],
-    "dockets": [
-     "NRC-2025-0478"
-    ],
-    "significant": true,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-13302",
-    "title": "Integrated Low-Level Radioactive Waste Disposal",
-    "type": "Proposed Rule",
-    "action": "Proposed rule and draft guidance; public meeting; request for comment.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-07-01",
-    "effective_on": null,
-    "comments_close_on": "2026-08-17",
-    "html_url": "https://www.federalregister.gov/documents/2026/07/01/2026-13302/integrated-low-level-radioactive-waste-disposal",
-    "rins": [
-     "3150-AI92"
-    ],
-    "dockets": [
-     "NRC-2011-0012, NRC-2015-0003, and NRC-2017-0081"
-    ],
-    "significant": false,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-12989",
-    "title": "Modernizing Security Requirements",
-    "type": "Proposed Rule",
-    "action": "Proposed rule and draft guidance; request for comment.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-06-26",
-    "effective_on": null,
-    "comments_close_on": "2026-07-27",
-    "html_url": "https://www.federalregister.gov/documents/2026/06/26/2026-12989/modernizing-security-requirements",
-    "rins": [
-     "3150-AL53"
-    ],
-    "dockets": [
-     "PRM-26-4",
-     "PRM-26-7",
-     "PRM-26-8",
-     "NRC-2012-0079",
-     "and NRC-2025-1303"
-    ],
-    "significant": null,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-12702",
-    "title": "Modernizing Materials Licensing",
-    "type": "Proposed Rule",
-    "action": "Proposed rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-06-24",
-    "effective_on": null,
-    "comments_close_on": "2026-08-10",
-    "html_url": "https://www.federalregister.gov/documents/2026/06/24/2026-12702/modernizing-materials-licensing",
-    "rins": [
-     "3150-AL56"
-    ],
-    "dockets": [
-     "NRC-2025-1370"
-    ],
-    "significant": null,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-12067",
-    "title": "Fee Schedules; Fee Recovery for Fiscal Year 2026",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-06-16",
-    "effective_on": "2026-08-17",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/06/16/2026-12067/fee-schedules-fee-recovery-for-fiscal-year-2026",
-    "rins": [
-     "3150-AL12"
-    ],
-    "dockets": [
-     "NRC-2023-0212"
-    ],
-    "significant": true,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-08550",
-    "title": "Licensing Requirements for Microreactors and Other Reactors With Comparable Risk Profiles",
-    "type": "Proposed Rule",
-    "action": "Proposed rule; guidance; and request for comment.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-05-01",
-    "effective_on": null,
-    "comments_close_on": "2026-06-15",
-    "html_url": "https://www.federalregister.gov/documents/2026/05/01/2026-08550/licensing-requirements-for-microreactors-and-other-reactors-with-comparable-risk-profiles",
-    "rins": [
-     "3150-AL36"
-    ],
-    "dockets": [
-     "NRC-2025-0379"
-    ],
-    "significant": null,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-08015",
-    "title": "Generic Environmental Impact Statement for Licensing of New Nuclear Reactors",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-04-24",
-    "effective_on": "2026-05-26",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08015/generic-environmental-impact-statement-for-licensing-of-new-nuclear-reactors",
-    "rins": [
-     "3150-AK55"
-    ],
-    "dockets": [
-     "NRC-2020-0101"
-    ],
-    "significant": true,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-07090",
-    "title": "Risk-Informed, Technology-Inclusive Regulatory Framework for Advanced Reactors; Correction",
-    "type": "Rule",
-    "action": "Final rule; correction.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-04-13",
-    "effective_on": "2026-04-29",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/04/13/2026-07090/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors-correction",
-    "rins": [
-     "3150-AK31"
-    ],
-    "dockets": [
-     "NRC-2019-0062"
-    ],
-    "significant": true,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-06049",
-    "title": "Categorical Exclusions From Environmental Review",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-03-30",
-    "effective_on": "2026-04-29",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/03/30/2026-06049/categorical-exclusions-from-environmental-review",
-    "rins": [
-     "3150-AK54"
-    ],
-    "dockets": [
-     "NRC-2018-0300"
-    ],
-    "significant": false,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-06048",
-    "title": "Risk-Informed, Technology-Inclusive Regulatory Framework for Advanced Reactors",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-03-30",
-    "effective_on": "2026-04-29",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors",
-    "rins": [
-     "3150-AK31"
-    ],
-    "dockets": [
-     "NRC-2019-0062"
-    ],
-    "significant": true,
-    "categories": [
-     "advanced-nuclear-smr"
-    ]
-   },
-   {
-    "document_number": "2026-04823",
-    "title": "Fee Schedules; Fee Recovery for Fiscal Year 2026",
-    "type": "Proposed Rule",
-    "action": "Proposed rule.",
-    "agencies": [
-     "Nuclear Regulatory Commission"
-    ],
-    "publication_date": "2026-03-12",
-    "effective_on": null,
-    "comments_close_on": "2026-04-13",
-    "html_url": "https://www.federalregister.gov/documents/2026/03/12/2026-04823/fee-schedules-fee-recovery-for-fiscal-year-2026",
-    "rins": [
-     "3150-AL12"
-    ],
-    "dockets": [
-     "NRC-2023-0212"
-    ],
-    "significant": true,
-    "categories": [
-     "advanced-nuclear-smr"
     ]
    }
   ],
