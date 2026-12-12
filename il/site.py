@@ -223,7 +223,8 @@ def resolver_text(res):
 # ---------------------------------------------------------------- layout
 
 NAV = [("", "Board"), ("calls/", "Ledger"), ("relook/", "Re-look"), ("calendar/", "Calendar"),
-       ("graveyard/", "Graveyard"), ("slips/", "Slips"), ("method/", "Method"), ("pricing/", "Pricing")]
+       ("graveyard/", "Graveyard"), ("slips/", "Slips"), ("method/", "Method"), ("pricing/", "Pricing"),
+       ("lead.html", "Lead a mission")]
 
 PRICING_OFFERS = [
     {
@@ -346,12 +347,12 @@ def layout(pg, title, description, body, og_image=None, jsonld=None, noindex=Fal
         '<footer class="site"><div class="wrap">'
         '<p><strong>%s</strong> keeps a public, dated, hash-chained record of calls on when failed startup categories '
         'become viable again. Built and refreshed by automation from public sources. '
-        '<a href="%s">About and method</a> · <a href="%s">Pricing</a> · <a href="%s">Data downloads</a> · '
+        '<a href="%s">About and method</a> · <a href="%s">Pricing</a> · <a href="%s">Lead a mission</a> · <a href="%s">Data downloads</a> · '
         '<a href="https://github.com/%s">Source on GitHub</a> · '
         '<a href="https://github.com/%s/issues/new?labels=correction&title=Correction">Report an error</a></p>'
         '<p class="fine">Research, not investment advice: nothing here recommends buying, selling or funding anything. '
         'Content CC BY 4.0, code MIT. Rebuilt %s · ledger head <code>%s</code>.</p>'
-        "</div></footer>" % (SITE_NAME, pg.u("about/"), pg.u("pricing/"), pg.u("about/#data"), esc(ctx.repo), esc(ctx.repo),
+        "</div></footer>" % (SITE_NAME, pg.u("about/"), pg.u("pricing/"), pg.u("lead.html"), pg.u("about/#data"), esc(ctx.repo), esc(ctx.repo),
                              esc(ctx.today), esc(short(ctx.head, 12))))
     scripts = '<script src="%s" defer></script>' % pg.u("assets/app.js?v=" + ctx.asset_v)
     return "".join(head) + '<body class="%s">%s<main id="main" class="wrap">%s</main>%s%s</body></html>' % (
@@ -727,6 +728,26 @@ def home_page(ctx, cats, view):
              '<li><b>%s</b> of disclosed capital in the graveyard</li><li>next call due <b>%s</b></li></ul>'
              % (len(live), len(view.calls), "call" if len(view.calls) == 1 else "calls", resolved, money_m(total_dead),
                 esc(nd["resolves_on"]) if nd else "—"))
+    home_faqs = [
+        ("How does the Idea Locator ripeness rule work?",
+         "Each tracked category pairs cumulative venture capital burned proving demand with measurable movement in the technical or regulatory constraint that killed earlier attempts."),
+        ("How can operators or researchers lead a mission on Prophet Ventures?",
+         "Visit the Lead a Mission page to contribute new category ripeness dossiers, steward automated data scrapers, or apply through Persist Ventures and RSIO to build in a category that just turned ripe."),
+        ("Are datasets, category scores, and the ledger really free?",
+         "Yes. All published category dossiers, graveyard capital tables, and the hash-chained call ledger remain free and open under CC BY 4.0."),
+    ]
+    home_faq_html = "".join(
+        "<details><summary><strong>%s</strong></summary><p>%s</p></details>" % (esc(q), esc(a))
+        for q, a in home_faqs
+    )
+    home_faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in home_faqs
+        ],
+    }
     body = (
         '<section class="hero"><h1>Which dead startup categories are worth trying again?</h1>'
         '<p class="sub">Each call names what killed the category, the metric that has moved since, the funded companies that died '
@@ -748,10 +769,19 @@ def home_page(ctx, cats, view):
         '<p class="lede">The public ripeness board and hash-chained ledger remain free and open under CC BY 4.0. '
         'Order packaged exports, recurring briefings, or a bespoke category dossier via direct Stripe Checkout, or view '
         '<a href="%s">full pricing and FAQs</a>.</p>%s</section>'
+        '<section class="panel" id="lead"><h2>Lead a mission or build a ripe category</h2>'
+        '<p class="lede">Help map newly ripe startup categories, keep automated source feeds current, or step forward to '
+        'operate in a market whose killing constraint just moved.</p>'
+        '<p class="cta"><a class="btn" href="%s">Explore steward tracks →</a> '
+        '<a class="btn" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="nofollow noopener noreferrer" '
+        'data-vital-event="operator_applied">Apply via Cofoundathon →</a> '
+        '<a class="btn" href="https://rsio.org/vision#join" target="_blank" rel="nofollow noopener noreferrer" '
+        'data-vital-event="operator_applied">Join RSIO Vision →</a></p></section>'
+        '<section class="panel" id="faq"><h2>Frequently asked questions</h2>%s</section>'
         % (stats, pg.u("relook/"), pg.u("method/"), "".join(groups), len(hist),
            "".join(card(pg, c) for c in sorted(hist, key=lambda c: -c["_capital"])), len(myths),
            "".join(card(pg, c) for c in sorted(myths, key=lambda c: -c["_capital"])),
-           pg.u("pricing/"), pricing_cards_html()))
+           pg.u("pricing/"), pricing_cards_html(), pg.u("lead.html"), home_faq_html))
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": ctx.base + "/",
            "description": TAGLINE},
           {"@context": "https://schema.org", "@type": "Dataset", "name": "Idea Locator ripeness board",
@@ -763,7 +793,7 @@ def home_page(ctx, cats, view):
                {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": ctx.base + "/data/board.json"},
                {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": ctx.base + "/data/graveyard.csv"},
                {"@type": "DataDownload", "encodingFormat": "application/jsonl", "contentUrl": ctx.base + "/ledger/chain.jsonl"}]},
-          offer_catalog_ld(ctx)]
+          offer_catalog_ld(ctx), home_faq_ld]
     return pg, layout(pg, "Ripeness board: which dead startup categories are viable again",
                       "Dated, hash-chained calls on whether failed startup categories are ripe again: the constraint that "
                       "killed each one, the metric that moved since, and a sourced graveyard of funded companies.",
@@ -1174,6 +1204,99 @@ def pricing_page(ctx):
     )
 
 
+def lead_page(ctx):
+    pg = Page(ctx, "lead.html")
+    tracks = [
+        (
+            "Category Ripeness Researcher",
+            "Research Steward",
+            "Audit startup graveyards, primary technical benchmarks, and regulatory milestones to nominate categories ready for an updated ripeness verdict.",
+            "Join RSIO Vision",
+            "https://rsio.org/vision#join",
+        ),
+        (
+            "Automation & Data Pipeline Steward",
+            "Engineering Steward",
+            "Maintain open Python extractors, public metric adapters, and hash-chained verification tooling under MIT and CC BY 4.0.",
+            "Join RSIO Vision",
+            "https://rsio.org/vision#join",
+        ),
+        (
+            "Founding Operator in a Ripe Category",
+            "Venture Operator",
+            "Take an empirical Re-look or Ripe category verdict and launch with Persist Ventures Cofoundathon operator matching.",
+            "Apply to Cofoundathon",
+            "https://persist.org/apply-to-cofoundathon",
+        ),
+    ]
+    tracks_html = "".join(
+        '<li class="card">'
+        '<span class="cn">%s</span>'
+        '<p class="meta"><b>%s</b></p>'
+        '<p class="fine">%s</p>'
+        '<p class="cta"><a class="btn" href="%s" target="_blank" rel="nofollow noopener noreferrer" '
+        'data-vital-event="operator_applied">%s →</a></p>'
+        '</li>'
+        % (esc(title), esc(role), esc(summary), esc(url), esc(cta))
+        for title, role, summary, cta, url in tracks
+    )
+    faqs = [
+        ("Who should apply to lead a mission on Prophet Ventures?",
+         "Engineers, domain researchers, and prospective founding operators who want to contribute verifiable category data or build in a market where the original killing constraint has demonstrably moved."),
+        ("How are steward applications reviewed?",
+         "Mission leadership nominations route directly to the RSIO Vision intake and Persist Ventures Cofoundathon team, matched against live category ripeness priorities."),
+        ("Can I contribute to the open repository before applying?",
+         "Yes. All public extractors, category dossiers, and correction workflows are open on GitHub under MIT code and CC BY 4.0 content licenses."),
+    ]
+    faq_html = "".join(
+        "<details><summary><strong>%s</strong></summary><p>%s</p></details>" % (esc(q), esc(a))
+        for q, a in faqs
+    )
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in faqs
+        ],
+    }
+    crumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Board", "item": ctx.base + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Lead a mission", "item": pg.canonical},
+        ],
+    }
+    web_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Lead a Mission — Prophet Ventures / Idea Locator",
+        "url": pg.canonical,
+        "description": "Steward a startup category research track, maintain public ripeness pipelines, or apply as a founding operator via RSIO Vision and Persist Cofoundathon.",
+    }
+    body = (
+        '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">Board</a> › Lead a mission</nav>'
+        '<section class="hero"><h1>Lead a Mission: Steward Research or Build a Ripe Category</h1>'
+        '<p class="sub">Prophet Ventures (Idea Locator) tracks when previously impossible startup categories become viable. '
+        'Step up to steward open category intelligence, expand public metric automation, or apply as a founding operator.</p>'
+        '<p class="cta"><a class="btn" href="https://rsio.org/vision#join" target="_blank" rel="nofollow noopener noreferrer" '
+        'data-vital-event="operator_applied">Apply via RSIO Vision →</a> '
+        '<a class="btn" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="nofollow noopener noreferrer" '
+        'data-vital-event="operator_applied">Apply to Cofoundathon →</a></p></section>'
+        '<section class="panel"><h2>Steward &amp; Operator Tracks</h2><ul class="cards">%s</ul></section>'
+        '<section class="panel" id="faq"><h2>Mission Leadership FAQ</h2>%s</section>'
+        % (pg.u(""), tracks_html, faq_html)
+    )
+    return pg, layout(
+        pg,
+        "Lead a Mission — Steward Research or Build a Ripe Category",
+        "Apply to steward category ripeness research, maintain public data extractors, or launch in a ripe startup category via RSIO Vision and Persist Cofoundathon.",
+        body,
+        jsonld=[web_ld, faq_ld, crumbs],
+    )
+
+
 def build(out=None, today=None, quiet=False, ledger_path=None):
     ledger_path = ledger_path or data.LEDGER
     ctx = Ctx(out=out, today=today)
@@ -1213,6 +1336,7 @@ def build(out=None, today=None, quiet=False, ledger_path=None):
                            "What the Idea Locator ripeness board is, who runs it, how it stays honest, and how to download or "
                            "correct the data."))
     emit(ctx, *pricing_page(ctx))
+    emit(ctx, *lead_page(ctx))
     pg404, html404 = not_found(ctx)
     emit(ctx, pg404, html404, sitemap=False)
     default_og = ('<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/style.css"></head>'
@@ -1262,6 +1386,7 @@ def build(out=None, today=None, quiet=False, ledger_path=None):
         "- [Method](%s/method/): How the ripeness rule was backtested and where it failed." % ctx.base,
         "- [About & Data](%s/about/): Governance, license (CC BY 4.0 content, MIT code), and data downloads." % ctx.base,
         "- [Pricing & Packages](%s/pricing/): Packaged datasets ($29), monthly briefings ($19/mo), and custom category dossiers ($249)." % ctx.base,
+        "- [Lead a Mission](%s/lead): Apply to steward category ripeness research, automation pipelines, or venture builds." % ctx.base,
         "",
         "## Machine-Readable Data",
         "- Board JSON: %s/data/board.json" % ctx.base,
