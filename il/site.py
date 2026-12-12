@@ -223,7 +223,85 @@ def resolver_text(res):
 # ---------------------------------------------------------------- layout
 
 NAV = [("", "Board"), ("calls/", "Ledger"), ("relook/", "Re-look"), ("calendar/", "Calendar"),
-       ("graveyard/", "Graveyard"), ("slips/", "Slips"), ("method/", "Method")]
+       ("graveyard/", "Graveyard"), ("slips/", "Slips"), ("method/", "Method"), ("pricing/", "Pricing")]
+
+PRICING_OFFERS = [
+    {
+        "slug": "graveyard_export",
+        "name": "Idea Locator Graveyard & Ripeness Dataset (CSV + JSON)",
+        "price": "29",
+        "price_label": "$29 one-time",
+        "interval": "one_time",
+        "summary": "Clean, schema-documented CSV + JSON archive of tracked startup categories, graveyard failures, funding totals, killing constraints, and dated ledger calls packaged for immediate analyst import.",
+        "cta": "Order Dataset ($29)",
+        "url": "https://buy.stripe.com/5kQ6oIe5A7c0h1qgAld7t0h",
+    },
+    {
+        "slug": "research_pro",
+        "name": "Idea Locator Founder & Investor Briefing",
+        "price": "19",
+        "price_label": "$19/month",
+        "interval": "month",
+        "summary": "Structured monthly digest summarizing verdict flips, approaching Federal Register and ClinicalTrials.gov milestones, newly logged ledger calls, and constraint threshold crossings.",
+        "cta": "Subscribe ($19/mo)",
+        "url": "https://buy.stripe.com/6oUeVebXsfIwbH63Nzd7t0i",
+    },
+    {
+        "slug": "category_dossier",
+        "name": "Idea Locator Custom Category Viability Dossier",
+        "price": "249",
+        "price_label": "$249 one-time",
+        "interval": "one_time",
+        "summary": "Bespoke primary-source ripeness memo applying the two-variable rule to a startup category of your choice: graveyard capital tally, killing-constraint audit, and falsifiable resolution criteria.",
+        "cta": "Commission Dossier ($249)",
+        "url": "https://buy.stripe.com/dRm8wQ1iO8g412s3Nzd7t0j",
+    },
+]
+
+
+def offer_catalog_ld(ctx):
+    items = []
+    for o in PRICING_OFFERS:
+        entry = {
+            "@type": "Offer",
+            "name": o["name"],
+            "url": o["url"],
+            "price": o["price"],
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+        }
+        if o["interval"] == "month":
+            entry["priceSpecification"] = {
+                "@type": "UnitPriceSpecification",
+                "price": o["price"],
+                "priceCurrency": "USD",
+                "unitCode": "MON",
+                "billingDuration": 1,
+            }
+        items.append(entry)
+    return {
+        "@context": "https://schema.org",
+        "@type": "OfferCatalog",
+        "name": "Idea Locator Datasets, Briefings & Custom Dossiers",
+        "url": ctx.base + "/pricing/",
+        "itemListElement": items,
+    }
+
+
+def pricing_cards_html():
+    cards = []
+    for o in PRICING_OFFERS:
+        cards.append(
+            '<li class="card">'
+            '<span class="cn">%s</span>'
+            '<p class="meta"><b>%s</b></p>'
+            '<p class="fine">%s</p>'
+            '<p class="cta"><a class="btn" href="%s" target="_blank" rel="nofollow noopener noreferrer" '
+            'data-vital-event="offer_clicked" data-vital-path="%s">%s →</a></p>'
+            '</li>'
+            % (esc(o["name"]), esc(o["price_label"]), esc(o["summary"]), esc(o["url"]), esc(o["url"]), esc(o["cta"]))
+        )
+    return '<ul class="cards">%s</ul>' % "".join(cards)
 
 
 def layout(pg, title, description, body, og_image=None, jsonld=None, noindex=False, body_class=""):
@@ -258,6 +336,7 @@ def layout(pg, title, description, body, og_image=None, jsonld=None, noindex=Fal
         head.append('<script type="application/ld+json">%s</script>'
                     % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
     head.append('<script defer src="https://rsio.org/vital.js" data-site="prophetventures.org"></script>')
+    head.append('<script defer src="https://rsio-capi.cuelayer.workers.dev/p.js?site=prophetventures.org"></script>')
     head.append("</head>")
     nav = "".join('<a href="%s"%s>%s</a>' % (pg.u(p), ' aria-current="page"' if p == pg.path else "", esc(n))
                   for p, n in NAV)
@@ -267,12 +346,12 @@ def layout(pg, title, description, body, og_image=None, jsonld=None, noindex=Fal
         '<footer class="site"><div class="wrap">'
         '<p><strong>%s</strong> keeps a public, dated, hash-chained record of calls on when failed startup categories '
         'become viable again. Built and refreshed by automation from public sources. '
-        '<a href="%s">About and method</a> · <a href="%s">Data downloads</a> · '
+        '<a href="%s">About and method</a> · <a href="%s">Pricing</a> · <a href="%s">Data downloads</a> · '
         '<a href="https://github.com/%s">Source on GitHub</a> · '
         '<a href="https://github.com/%s/issues/new?labels=correction&title=Correction">Report an error</a></p>'
         '<p class="fine">Research, not investment advice: nothing here recommends buying, selling or funding anything. '
         'Content CC BY 4.0, code MIT. Rebuilt %s · ledger head <code>%s</code>.</p>'
-        "</div></footer>" % (SITE_NAME, pg.u("about/"), pg.u("about/#data"), esc(ctx.repo), esc(ctx.repo),
+        "</div></footer>" % (SITE_NAME, pg.u("about/"), pg.u("pricing/"), pg.u("about/#data"), esc(ctx.repo), esc(ctx.repo),
                              esc(ctx.today), esc(short(ctx.head, 12))))
     scripts = '<script src="%s" defer></script>' % pg.u("assets/app.js?v=" + ctx.asset_v)
     return "".join(head) + '<body class="%s">%s<main id="main" class="wrap">%s</main>%s%s</body></html>' % (
@@ -665,9 +744,14 @@ def home_page(ctx, cats, view):
         '<section class="group" id="myths"><h2>Not timing failures <span class="count">%d</span></h2><p class="lede">Famous '
         "“too early” stories that fail the test. If a competitor succeeded at the same time, the enabler existed.</p>"
         '<ul class="cards">%s</ul></section>'
+        '<section class="panel" id="pricing"><h2>Research datasets, briefings &amp; dossiers</h2>'
+        '<p class="lede">The public ripeness board and hash-chained ledger remain free and open under CC BY 4.0. '
+        'Order packaged exports, recurring briefings, or a bespoke category dossier via direct Stripe Checkout, or view '
+        '<a href="%s">full pricing and FAQs</a>.</p>%s</section>'
         % (stats, pg.u("relook/"), pg.u("method/"), "".join(groups), len(hist),
            "".join(card(pg, c) for c in sorted(hist, key=lambda c: -c["_capital"])), len(myths),
-           "".join(card(pg, c) for c in sorted(myths, key=lambda c: -c["_capital"]))))
+           "".join(card(pg, c) for c in sorted(myths, key=lambda c: -c["_capital"])),
+           pg.u("pricing/"), pricing_cards_html()))
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": ctx.base + "/",
            "description": TAGLINE},
           {"@context": "https://schema.org", "@type": "Dataset", "name": "Idea Locator ripeness board",
@@ -678,7 +762,8 @@ def home_page(ctx, cats, view):
            "distribution": [
                {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": ctx.base + "/data/board.json"},
                {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": ctx.base + "/data/graveyard.csv"},
-               {"@type": "DataDownload", "encodingFormat": "application/jsonl", "contentUrl": ctx.base + "/ledger/chain.jsonl"}]}]
+               {"@type": "DataDownload", "encodingFormat": "application/jsonl", "contentUrl": ctx.base + "/ledger/chain.jsonl"}]},
+          offer_catalog_ld(ctx)]
     return pg, layout(pg, "Ripeness board: which dead startup categories are viable again",
                       "Dated, hash-chained calls on whether failed startup categories are ripe again: the constraint that "
                       "killed each one, the metric that moved since, and a sourced graveyard of funded companies.",
@@ -1039,6 +1124,56 @@ def asset_version():
     return h.hexdigest()[:10]
 
 
+def pricing_page(ctx):
+    pg = Page(ctx, "pricing/")
+    faqs = [
+        ("Does the public ripeness board remain free?",
+         "Yes. Every published category verdict, graveyard record, and hash-chained ledger entry on prophetventures.org remains free and open under CC BY 4.0."),
+        ("What is included in the paid research packages?",
+         "The $29 dataset delivers clean packaged CSV + JSON exports; the $19/month briefing sends monthly digests of verdict flips, regulatory dates, and threshold crossings; and the $249 dossier applies our two-variable ripeness rule to a startup category of your choice."),
+        ("Does purchasing a briefing or dossier change public verdicts or ledger calls?",
+         "Never. Registered calls are append-only and hash-chained, and category verdicts remain 100% independent of commercial orders. Research is not investment advice."),
+        ("How is billing handled?",
+         "All checkouts run securely through Stripe Checkout with instant receipts. Monthly briefings can be canceled anytime with zero lock-in."),
+    ]
+    faq_html = "".join(
+        "<details><summary><strong>%s</strong></summary><p>%s</p></details>" % (esc(q), esc(a))
+        for q, a in faqs
+    )
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in faqs
+        ],
+    }
+    crumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Board", "item": ctx.base + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Pricing", "item": pg.canonical},
+        ],
+    }
+    body = (
+        '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">Board</a> › Pricing</nav>'
+        '<section class="hero"><h1>Pricing: Datasets, Briefings &amp; Viability Dossiers</h1>'
+        '<p class="sub">The public ripeness board and hash-chained call ledger stay free under CC BY 4.0. '
+        'Order packaged exports, recurring briefings, or a bespoke category viability dossier directly via Stripe Checkout.</p></section>'
+        '<section class="panel"><h2>Available Research Packages</h2>%s</section>'
+        '<section class="panel" id="faq"><h2>Pricing &amp; Independence FAQ</h2>%s</section>'
+        % (pg.u(""), pricing_cards_html(), faq_html)
+    )
+    return pg, layout(
+        pg,
+        "Pricing — Datasets, Briefings & Viability Dossiers",
+        "Order the Idea Locator Graveyard & Ripeness Dataset ($29), subscribe to the Founder & Investor Briefing ($19/mo), or commission a Custom Category Viability Dossier ($249).",
+        body,
+        jsonld=[offer_catalog_ld(ctx), faq_ld, crumbs],
+    )
+
+
 def build(out=None, today=None, quiet=False, ledger_path=None):
     ledger_path = ledger_path or data.LEDGER
     ctx = Ctx(out=out, today=today)
@@ -1077,6 +1212,7 @@ def build(out=None, today=None, quiet=False, ledger_path=None):
     emit(ctx, *static_page(ctx, "about/", "about.html", "About Idea Locator",
                            "What the Idea Locator ripeness board is, who runs it, how it stays honest, and how to download or "
                            "correct the data."))
+    emit(ctx, *pricing_page(ctx))
     pg404, html404 = not_found(ctx)
     emit(ctx, pg404, html404, sitemap=False)
     default_og = ('<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/style.css"></head>'
@@ -1125,6 +1261,7 @@ def build(out=None, today=None, quiet=False, ledger_path=None):
         "- [Slip Corpus](%s/slips/): Empirical schedule slippage across infrastructure and regulatory commitments." % ctx.base,
         "- [Method](%s/method/): How the ripeness rule was backtested and where it failed." % ctx.base,
         "- [About & Data](%s/about/): Governance, license (CC BY 4.0 content, MIT code), and data downloads." % ctx.base,
+        "- [Pricing & Packages](%s/pricing/): Packaged datasets ($29), monthly briefings ($19/mo), and custom category dossiers ($249)." % ctx.base,
         "",
         "## Machine-Readable Data",
         "- Board JSON: %s/data/board.json" % ctx.base,
