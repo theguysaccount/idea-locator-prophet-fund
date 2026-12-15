@@ -1,8 +1,32 @@
 {
  "status": "ok",
- "fetched": "2026-12-07T19:34:18Z",
+ "fetched": "2026-12-15T01:45:39Z",
  "errors": [],
  "items": [
+  {
+   "document_number": "2026-25048",
+   "title": "Transparency in Property Broker Transactions",
+   "type": "Proposed Rule",
+   "action": "Supplemental notice of proposed rulemaking (SNPRM).",
+   "agencies": [
+    "Transportation Department",
+    "Federal Motor Carrier Safety Administration"
+   ],
+   "publication_date": "2026-12-10",
+   "effective_on": null,
+   "comments_close_on": "2027-02-08",
+   "html_url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
+   "rins": [
+    "2126-AC63"
+   ],
+   "dockets": [
+    "Docket No. FMCSA-2023-0257"
+   ],
+   "significant": false,
+   "categories": [
+    "software-freight-brokerage"
+   ]
+  },
   {
    "document_number": "2026-24698",
    "title": "AP1000 Design Certification Renewal; Withdrawal",
@@ -1812,6 +1836,152 @@
   }
  ],
  "by_category": {
+  "software-freight-brokerage": [
+   {
+    "document_number": "2026-25048",
+    "title": "Transparency in Property Broker Transactions",
+    "type": "Proposed Rule",
+    "action": "Supplemental notice of proposed rulemaking (SNPRM).",
+    "agencies": [
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
+    ],
+    "publication_date": "2026-12-10",
+    "effective_on": null,
+    "comments_close_on": "2027-02-08",
+    "html_url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
+    "rins": [
+     "2126-AC63"
+    ],
+    "dockets": [
+     "Docket No. FMCSA-2023-0257"
+    ],
+    "significant": false,
+    "categories": [
+     "software-freight-brokerage"
+    ]
+   },
+   {
+    "document_number": "2026-17893",
+    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
+    "type": "Rule",
+    "action": "Final rule.",
+    "agencies": [
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
+    ],
+    "publication_date": "2026-09-01",
+    "effective_on": "2026-10-01",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/09/01/2026-17893/fees-for-the-unified-carrier-registration-plan-and-agreement",
+    "rins": [
+     "2126-AC72"
+    ],
+    "dockets": [
+     "Docket No. FMCSA-2025-0655"
+    ],
+    "significant": false,
+    "categories": [
+     "software-freight-brokerage"
+    ]
+   },
+   {
+    "document_number": "2026-14701",
+    "title": "General Technical, Organizational, Conforming, and Correcting Amendments to the Federal Motor Carrier Safety Regulations",
+    "type": "Rule",
+    "action": "Final rule.",
+    "agencies": [
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
+    ],
+    "publication_date": "2026-07-21",
+    "effective_on": "2026-07-21",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/07/21/2026-14701/general-technical-organizational-conforming-and-correcting-amendments-to-the-federal-motor-carrier",
+    "rins": [
+     "2126-AC75"
+    ],
+    "dockets": [
+     "Docket No. FMCSA-2025-0754"
+    ],
+    "significant": false,
+    "categories": [
+     "software-freight-brokerage"
+    ]
+   },
+   {
+    "document_number": "2026-08498",
+    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
+    "type": "Proposed Rule",
+    "action": "Notice of proposed rulemaking (NPRM); extension of comment period.",
+    "agencies": [
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
+    ],
+    "publication_date": "2026-05-01",
+    "effective_on": null,
+    "comments_close_on": "2026-05-26",
+    "html_url": "https://www.federalregister.gov/documents/2026/05/01/2026-08498/fees-for-the-unified-carrier-registration-plan-and-agreement",
+    "rins": [
+     "2126-AC72"
+    ],
+    "dockets": [
+     "Docket No. FMCSA-2025-0655"
+    ],
+    "significant": false,
+    "categories": [
+     "software-freight-brokerage"
+    ]
+   },
+   {
+    "document_number": "2026-06726",
+    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
+    "type": "Proposed Rule",
+    "action": "Notice of proposed rulemaking (NPRM).",
+    "agencies": [
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
+    ],
+    "publication_date": "2026-04-07",
+    "effective_on": null,
+    "comments_close_on": "2026-05-07",
+    "html_url": "https://www.federalregister.gov/documents/2026/04/07/2026-06726/fees-for-the-unified-carrier-registration-plan-and-agreement",
+    "rins": [
+     "2126-AC72"
+    ],
+    "dockets": [
+     "Docket No. FMCSA-2025-0655"
+    ],
+    "significant": false,
+    "categories": [
+     "software-freight-brokerage"
+    ]
+   },
+   {
+    "document_number": "2026-03266",
+    "title": "Removal of Obsolete References to “Water Carriers”",
+    "type": "Rule",
+    "action": "Final rule.",
+    "agencies": [
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
+    ],
+    "publication_date": "2026-02-19",
+    "effective_on": "2026-03-23",
+    "comments_close_on": "2026-03-23",
+    "html_url": "https://www.federalregister.gov/documents/2026/02/19/2026-03266/removal-of-obsolete-references-to-water-carriers",
+    "rins": [
+     "2126-AC86"
+    ],
+    "dockets": [
+     "Docket No. FMCSA-2025-0112"
+    ],
+    "significant": false,
+    "categories": [
+     "software-freight-brokerage"
+    ]
+   }
+  ],
   "advanced-nuclear-smr": [
    {
     "document_number": "2026-23343",
@@ -2280,30 +2450,6 @@
   ],
   "driverless-trucking": [
    {
-    "document_number": "2026-23239",
-    "title": "Federal Motor Vehicle Safety Standards; Modernization of FMVSS No. 108 To Accommodate ADS-Equipped Vehicles",
-    "type": "Proposed Rule",
-    "action": "Extension of comment period.",
-    "agencies": [
-     "Transportation Department",
-     "National Highway Traffic Safety Administration"
-    ],
-    "publication_date": "2026-11-16",
-    "effective_on": "2026-10-26",
-    "comments_close_on": "2026-12-10",
-    "html_url": "https://www.federalregister.gov/documents/2026/11/16/2026-23239/federal-motor-vehicle-safety-standards-modernization-of-fmvss-no-108-to-accommodate-ads-equipped",
-    "rins": [
-     "2127-AM70"
-    ],
-    "dockets": [
-     "Docket No. NHTSA-2026-1519"
-    ],
-    "significant": true,
-    "categories": [
-     "driverless-trucking"
-    ]
-   },
-   {
     "document_number": "2026-23238",
     "title": "Agency Information Collection Activities; Notice and Request for Comment; 49 CFR Part 555, Temporary Exemption From Motor Vehicle Safety and Bumper Standards",
     "type": "Notice",
@@ -2367,6 +2513,30 @@
      "Docket No. NHTSA-2026-1520"
     ],
     "significant": null,
+    "categories": [
+     "driverless-trucking"
+    ]
+   },
+   {
+    "document_number": "2026-23239",
+    "title": "Federal Motor Vehicle Safety Standards; Modernization of FMVSS No. 108 To Accommodate ADS-Equipped Vehicles",
+    "type": "Proposed Rule",
+    "action": "Extension of comment period.",
+    "agencies": [
+     "Transportation Department",
+     "National Highway Traffic Safety Administration"
+    ],
+    "publication_date": "2026-11-16",
+    "effective_on": "2026-10-26",
+    "comments_close_on": "2026-12-10",
+    "html_url": "https://www.federalregister.gov/documents/2026/11/16/2026-23239/federal-motor-vehicle-safety-standards-modernization-of-fmvss-no-108-to-accommodate-ads-equipped",
+    "rins": [
+     "2127-AM70"
+    ],
+    "dockets": [
+     "Docket No. NHTSA-2026-1519"
+    ],
+    "significant": true,
     "categories": [
      "driverless-trucking"
     ]
@@ -3345,128 +3515,6 @@
     "categories": [
      "drone-delivery",
      "supersonic-passenger-flight"
-    ]
-   }
-  ],
-  "software-freight-brokerage": [
-   {
-    "document_number": "2026-17893",
-    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Transportation Department",
-     "Federal Motor Carrier Safety Administration"
-    ],
-    "publication_date": "2026-09-01",
-    "effective_on": "2026-10-01",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/09/01/2026-17893/fees-for-the-unified-carrier-registration-plan-and-agreement",
-    "rins": [
-     "2126-AC72"
-    ],
-    "dockets": [
-     "Docket No. FMCSA-2025-0655"
-    ],
-    "significant": false,
-    "categories": [
-     "software-freight-brokerage"
-    ]
-   },
-   {
-    "document_number": "2026-14701",
-    "title": "General Technical, Organizational, Conforming, and Correcting Amendments to the Federal Motor Carrier Safety Regulations",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Transportation Department",
-     "Federal Motor Carrier Safety Administration"
-    ],
-    "publication_date": "2026-07-21",
-    "effective_on": "2026-07-21",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/07/21/2026-14701/general-technical-organizational-conforming-and-correcting-amendments-to-the-federal-motor-carrier",
-    "rins": [
-     "2126-AC75"
-    ],
-    "dockets": [
-     "Docket No. FMCSA-2025-0754"
-    ],
-    "significant": false,
-    "categories": [
-     "software-freight-brokerage"
-    ]
-   },
-   {
-    "document_number": "2026-08498",
-    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
-    "type": "Proposed Rule",
-    "action": "Notice of proposed rulemaking (NPRM); extension of comment period.",
-    "agencies": [
-     "Transportation Department",
-     "Federal Motor Carrier Safety Administration"
-    ],
-    "publication_date": "2026-05-01",
-    "effective_on": null,
-    "comments_close_on": "2026-05-26",
-    "html_url": "https://www.federalregister.gov/documents/2026/05/01/2026-08498/fees-for-the-unified-carrier-registration-plan-and-agreement",
-    "rins": [
-     "2126-AC72"
-    ],
-    "dockets": [
-     "Docket No. FMCSA-2025-0655"
-    ],
-    "significant": false,
-    "categories": [
-     "software-freight-brokerage"
-    ]
-   },
-   {
-    "document_number": "2026-06726",
-    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
-    "type": "Proposed Rule",
-    "action": "Notice of proposed rulemaking (NPRM).",
-    "agencies": [
-     "Transportation Department",
-     "Federal Motor Carrier Safety Administration"
-    ],
-    "publication_date": "2026-04-07",
-    "effective_on": null,
-    "comments_close_on": "2026-05-07",
-    "html_url": "https://www.federalregister.gov/documents/2026/04/07/2026-06726/fees-for-the-unified-carrier-registration-plan-and-agreement",
-    "rins": [
-     "2126-AC72"
-    ],
-    "dockets": [
-     "Docket No. FMCSA-2025-0655"
-    ],
-    "significant": false,
-    "categories": [
-     "software-freight-brokerage"
-    ]
-   },
-   {
-    "document_number": "2026-03266",
-    "title": "Removal of Obsolete References to “Water Carriers”",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Transportation Department",
-     "Federal Motor Carrier Safety Administration"
-    ],
-    "publication_date": "2026-02-19",
-    "effective_on": "2026-03-23",
-    "comments_close_on": "2026-03-23",
-    "html_url": "https://www.federalregister.gov/documents/2026/02/19/2026-03266/removal-of-obsolete-references-to-water-carriers",
-    "rins": [
-     "2126-AC86"
-    ],
-    "dockets": [
-     "Docket No. FMCSA-2025-0112"
-    ],
-    "significant": false,
-    "categories": [
-     "software-freight-brokerage"
     ]
    }
   ],
