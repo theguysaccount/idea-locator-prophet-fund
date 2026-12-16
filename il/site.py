@@ -328,9 +328,12 @@ def layout(pg, title, description, body, og_image=None, jsonld=None, noindex=Fal
         '<link rel="icon" href="%s" type="image/svg+xml">' % pg.u("assets/favicon.svg"),
         '<link rel="stylesheet" href="%s">' % pg.u("assets/style.css?v=" + ctx.asset_v),
         '<link rel="alternate" type="application/json" title="Board data" href="%s">' % pg.u("data/board.json"),
+        '<link rel="alternate" type="text/plain" title="LLMs Guide" href="%s">' % pg.u("llms.txt"),
     ]
     if noindex:
         head.append('<meta name="robots" content="noindex">')
+    else:
+        head.append('<meta name="robots" content="index,follow,max-image-preview:large">')
     if ctx.goat:
         head.append('<meta name="il-goatcounter" content="%s">' % esc(ctx.goat))
     for ld in lds:
@@ -614,12 +617,21 @@ def category_page(ctx, c, by_slug, view):
         '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">Board</a> › %s</nav>'
         '<article class="cat"><header class="cat-head"><p class="kicker">%s</p><h1>%s</h1>'
         '<p class="verdict-line">%s%s</p><p class="reason">%s</p></header>'
-        '<section class="answer"><h2 class="sr">Short answer</h2><p>%s</p></section>%s%s%s%s%s%s%s%s%s%s</article>'
+        '<section class="answer"><h2 class="sr">Short answer</h2><p>%s</p></section>%s%s%s%s%s%s%s%s%s'
+        '<section class="panel money" aria-label="Research access and mission stewardship">'
+        '<h2>Build or track this category</h2>'
+        '<p class="fine">All 58 category verdicts and the hash-chained ledger remain free under CC BY 4.0. '
+        'Upgrade for packaged CSV/JSON datasets ($29), monthly founder briefings ($19/mo), or commission a dedicated viability dossier ($249) — '
+        'or step forward to launch a venture when the killing constraint crosses.</p>'
+        '<p class="cta"><a class="btn" href="%s" data-vital-event="offer_clicked" data-vital-path="/pricing/">Research Plans &amp; Stripe Checkout →</a> '
+        '<a class="btn ghost" href="%s">Lead a Mission (/lead) →</a> '
+        '<a class="btn ghost" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="operator_applied">Apply via Cofoundathon →</a></p>'
+        '</section>%s</article>'
         % (pg.u(""), esc(c["name"]), esc({"history": "Case file: a category that formed", "myth": "Myth check",
                                             "live": "Live call"}[c["kind"]]),
            esc(c["question"]), badge(v), since, esc(c["verdict_reason"]), esc(c["answer"]), facts_block(c),
            metric_block(pg, c), graveyard_block(c), winners_block(c), evidence_block(c), calls_block(pg, c, view),
-           fr_block(c), trials_block(c), share_block(pg, c), related))
+           fr_block(c), trials_block(c), share_block(pg, c), pg.u("pricing/"), pg.u("lead.html"), related))
     ld = {
         "@context": "https://schema.org", "@type": "Article", "headline": c["title"], "description": c["answer"],
         "datePublished": c["_first_seen"], "dateModified": c["updated"], "url": pg.canonical,
@@ -1186,14 +1198,48 @@ def pricing_page(ctx):
             {"@type": "ListItem", "position": 2, "name": "Pricing", "item": pg.canonical},
         ],
     }
+    compare_rows = [
+        ("58 Category Verdicts &amp; Call Ledger", "Included (CC BY 4.0)", "Included", "Included", "Included"),
+        ("Monthly Verdict Flip &amp; Catalyst Digest", "Manual web check", "Included", "—", "Included"),
+        ("Packaged Graveyard CSV + Board JSON Export", "Single files", "Archive access", "Bundled release", "Bundled + custom"),
+        ("Custom Category Viability &amp; Constraint Dossier", "—", "—", "—", "Bespoke report"),
+        ("Billing &amp; Editorial Independence", "Free forever", "Stripe monthly", "One-time Stripe", "One-time Stripe"),
+    ]
+    compare_html = "".join(
+        "<tr><th scope=\"row\">%s</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % r
+        for r in compare_rows
+    )
+    sticky_html = (
+        '<aside class="sticky-bar" id="sticky-bar" aria-label="Quick checkout bar"><div class="wrap">'
+        '<span><strong>Direct Stripe Checkout</strong> · Monthly Briefing ($19/mo) &amp; Ripeness Dataset ($29)</span>'
+        '<div class="sticky-actions">'
+        '<a class="btn" href="%s" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="offer_clicked" data-vital-path="%s">Briefing — $19/mo</a>'
+        '<a class="btn ghost" href="%s" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="offer_clicked" data-vital-path="%s">Dataset — $29</a>'
+        '<a class="btn ghost" href="%s">Steward Tracks</a>'
+        '<button type="button" class="sticky-close" id="sticky-close" aria-label="Dismiss checkout bar">×</button>'
+        '</div></div></aside>'
+        '<script>(function(){var k="il_pricing_bar_closed",b=document.getElementById("sticky-bar"),x=document.getElementById("sticky-close");'
+        'if(!b||!x)return;try{if(sessionStorage.getItem(k)==="1"){b.hidden=true;return;}}catch(e){}'
+        'x.addEventListener("click",function(){b.hidden=true;try{sessionStorage.setItem(k,"1");}catch(e){}});})();</script>'
+        % (esc(PRICING_OFFERS[1]["url"]), esc(PRICING_OFFERS[1]["url"]),
+           esc(PRICING_OFFERS[0]["url"]), esc(PRICING_OFFERS[0]["url"]), pg.u("lead.html"))
+    )
     body = (
         '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">Board</a> › Pricing</nav>'
+        '<div class="proof-strip"><span><strong>CC BY 4.0 Public Board</strong> · Hash-chained call ledger · Zero cookies</span>'
+        '<span>Stripe Checkout · Cancel anytime · <a href="%s">Lead a mission →</a></span></div>'
         '<section class="hero"><h1>Pricing: Datasets, Briefings &amp; Viability Dossiers</h1>'
         '<p class="sub">The public ripeness board and hash-chained call ledger stay free under CC BY 4.0. '
         'Order packaged exports, recurring briefings, or a bespoke category viability dossier directly via Stripe Checkout.</p></section>'
         '<section class="panel"><h2>Available Research Packages</h2>%s</section>'
-        '<section class="panel" id="faq"><h2>Pricing &amp; Independence FAQ</h2>%s</section>'
-        % (pg.u(""), pricing_cards_html(), faq_html)
+        '<section class="panel"><h2>Compare Public Board vs. Paid Research Packages</h2>'
+        '<div class="scroll"><table class="compare-table"><thead><tr><th>Capability</th><th>Public Board ($0)</th><th>Monthly Briefing ($19/mo)</th><th>Dataset ($29)</th><th>Custom Dossier ($249)</th></tr></thead>'
+        '<tbody>%s</tbody></table></div></section>'
+        '<section class="panel"><h2>Step Up as a Founding Operator or Steward</h2>'
+        '<p class="fine">Ready to execute on a newly ripe category instead of just tracking it? Apply through RSIO Vision or Persist Cofoundathon.</p>'
+        '<p class="cta"><a class="btn" href="%s">Open Steward Tracks (/lead) →</a></p></section>'
+        '<section class="panel" id="faq"><h2>Pricing &amp; Independence FAQ</h2>%s</section>%s'
+        % (pg.u(""), pg.u("lead.html"), pricing_cards_html(), compare_html, pg.u("lead.html"), faq_html, sticky_html)
     )
     return pg, layout(
         pg,
@@ -1275,8 +1321,22 @@ def lead_page(ctx):
         "url": pg.canonical,
         "description": "Steward a startup category research track, maintain public ripeness pipelines, or apply as a founding operator via RSIO Vision and Persist Cofoundathon.",
     }
+    sticky_lead = (
+        '<aside class="sticky-bar" id="sticky-bar" aria-label="Steward application bar"><div class="wrap">'
+        '<span><strong>Lead a Ripe Category Mission</strong> · Research stewards &amp; founding operators</span>'
+        '<div class="sticky-actions">'
+        '<a class="btn" href="https://rsio.org/vision#join" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="operator_applied">Join RSIO Vision</a>'
+        '<a class="btn ghost" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="operator_applied">Apply Cofoundathon</a>'
+        '<button type="button" class="sticky-close" id="sticky-close" aria-label="Dismiss steward bar">×</button>'
+        '</div></div></aside>'
+        '<script>(function(){var k="il_lead_bar_closed",b=document.getElementById("sticky-bar"),x=document.getElementById("sticky-close");'
+        'if(!b||!x)return;try{if(sessionStorage.getItem(k)==="1"){b.hidden=true;return;}}catch(e){}'
+        'x.addEventListener("click",function(){b.hidden=true;try{sessionStorage.setItem(k,"1");}catch(e){}});})();</script>'
+    )
     body = (
         '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">Board</a> › Lead a mission</nav>'
+        '<div class="proof-strip"><span><strong>Hash-Chained Category Intelligence</strong> · MIT Code + CC BY 4.0 Data · Zero cookies</span>'
+        '<span>Looking for packaged exports or briefings? <a href="%s">View Pricing →</a></span></div>'
         '<section class="hero"><h1>Lead a Mission: Steward Research or Build a Ripe Category</h1>'
         '<p class="sub">Prophet Ventures (Idea Locator) tracks when previously impossible startup categories become viable. '
         'Step up to steward open category intelligence, expand public metric automation, or apply as a founding operator.</p>'
@@ -1285,8 +1345,12 @@ def lead_page(ctx):
         '<a class="btn" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="nofollow noopener noreferrer" '
         'data-vital-event="operator_applied">Apply to Cofoundathon →</a></p></section>'
         '<section class="panel"><h2>Steward &amp; Operator Tracks</h2><ul class="cards">%s</ul></section>'
-        '<section class="panel" id="faq"><h2>Mission Leadership FAQ</h2>%s</section>'
-        % (pg.u(""), tracks_html, faq_html)
+        '<section class="panel money"><h2>Commercial Datasets, Briefings &amp; Viability Dossiers</h2>'
+        '<p class="fine">Want packaged CSV/JSON exports ($29), monthly verdict-flip briefings ($19/mo), or a custom category viability dossier ($249)? Order directly via Stripe Checkout.</p>'
+        '<p class="cta"><a class="btn" href="%s" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="offer_clicked" data-vital-path="%s">Subscribe Briefing ($19/mo) →</a> '
+        '<a class="btn ghost" href="%s">Compare All Plans →</a></p></section>'
+        '<section class="panel" id="faq"><h2>Mission Leadership FAQ</h2>%s</section>%s'
+        % (pg.u(""), pg.u("pricing/"), tracks_html, esc(PRICING_OFFERS[1]["url"]), esc(PRICING_OFFERS[1]["url"]), pg.u("pricing/"), faq_html, sticky_lead)
     )
     return pg, layout(
         pg,
@@ -1368,7 +1432,10 @@ def build(out=None, today=None, quiet=False, ledger_path=None):
         sm.append("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (escape(loc), lastmod[:10]))
     sm.append("</urlset>")
     write(ctx, "sitemap.xml", "\n".join(sm) + "\n")
-    write(ctx, "robots.txt", "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % ctx.base)
+    robots_blocks = ["User-agent: *\nAllow: /"]
+    for bot in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web", "PerplexityBot", "Google-Extended"):
+        robots_blocks.append(f"User-agent: {bot}\nAllow: /")
+    write(ctx, "robots.txt", "\n\n".join(robots_blocks) + f"\n\nSitemap: {ctx.base}/sitemap.xml\n")
     llms_lines = [
         "# %s (prophetventures.org)" % SITE_NAME,
         "",

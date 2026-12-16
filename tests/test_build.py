@@ -93,6 +93,15 @@ class BuildTests(unittest.TestCase):
         for f in ("sitemap.xml", "robots.txt", "data/board.json", "data/relook.json", "data/graveyard.csv", "data/slips.csv",
                   "ledger/chain.jsonl", ".nojekyll"):
             self.assertTrue(os.path.exists(os.path.join(self.out, f)), f)
+        robots = open(os.path.join(self.out, "robots.txt"), encoding="utf-8").read()
+        for bot in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended"):
+            self.assertIn(f"User-agent: {bot}", robots)
+        pricing = self.pages["pricing/index.html"]
+        self.assertIn("Compare Public Board vs. Paid Research Packages", pricing)
+        self.assertIn('id="sticky-bar"', pricing)
+        lead = self.pages["lead.html"]
+        self.assertIn("Compare All Plans", lead)
+        self.assertIn('id="sticky-bar"', lead)
 
     def test_seo_basics_on_indexable_pages(self):
         for rel, html in self.pages.items():
