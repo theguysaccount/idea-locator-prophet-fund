@@ -744,7 +744,7 @@ def home_page(ctx, cats, view):
         ("How does the Idea Locator ripeness rule work?",
          "Each tracked category pairs cumulative venture capital burned proving demand with measurable movement in the technical or regulatory constraint that killed earlier attempts."),
         ("How can operators or researchers lead a mission on Prophet Ventures?",
-         "Visit the Lead a Mission page to contribute new category ripeness dossiers, steward automated data scrapers, or apply through Persist Ventures and RSIO to build in a category that just turned ripe."),
+         "Visit the Lead a Mission page to contribute new category ripeness dossiers, steward automated data scrapers, or apply through Persist and RSIO to build in a category that just turned ripe."),
         ("Are datasets, category scores, and the ledger really free?",
          "Yes. All published category dossiers, graveyard capital tables, and the hash-chained call ledger remain free and open under CC BY 4.0."),
     ]
@@ -1270,7 +1270,7 @@ def lead_page(ctx):
         (
             "Founding Operator in a Ripe Category",
             "Venture Operator",
-            "Take an empirical Re-look or Ripe category verdict and launch with Persist Ventures Cofoundathon operator matching.",
+            "Take an empirical Re-look or Ripe category verdict and launch with Persist Cofoundathon operator matching.",
             "Apply to Cofoundathon",
             "https://persist.org/apply-to-cofoundathon",
         ),
@@ -1290,7 +1290,7 @@ def lead_page(ctx):
         ("Who should apply to lead a mission on Prophet Ventures?",
          "Engineers, domain researchers, and prospective founding operators who want to contribute verifiable category data or build in a market where the original killing constraint has demonstrably moved."),
         ("How are steward applications reviewed?",
-         "Mission leadership nominations route directly to the RSIO Vision intake and Persist Ventures Cofoundathon team, matched against live category ripeness priorities."),
+         "Mission leadership nominations route directly to the RSIO Vision intake and Persist Cofoundathon team, matched against live category ripeness priorities."),
         ("Can I contribute to the open repository before applying?",
          "Yes. All public extractors, category dossiers, and correction workflows are open on GitHub under MIT code and CC BY 4.0 content licenses."),
     ]
