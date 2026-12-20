@@ -96,12 +96,12 @@ class BuildTests(unittest.TestCase):
         robots = open(os.path.join(self.out, "robots.txt"), encoding="utf-8").read()
         for bot in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended"):
             self.assertIn(f"User-agent: {bot}", robots)
-        pricing = self.pages["pricing/index.html"]
-        self.assertIn("Compare Public Board vs. Paid Research Packages", pricing)
-        self.assertIn('id="sticky-bar"', pricing)
-        lead = self.pages["lead.html"]
-        self.assertIn("Compare All Plans", lead)
-        self.assertIn('id="sticky-bar"', lead)
+        self.assertNotIn("pricing/index.html", self.pages)
+        self.assertIn("lead.html", self.pages)
+        for rel, html in self.pages.items():
+            self.assertNotIn("buy.stripe.com", html, rel)
+            self.assertNotIn("OfferCatalog", html, rel)
+            self.assertNotIn('id="sticky-bar"', html, rel)
 
     def test_seo_basics_on_indexable_pages(self):
         for rel, html in self.pages.items():

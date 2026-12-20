@@ -223,86 +223,8 @@ def resolver_text(res):
 # ---------------------------------------------------------------- layout
 
 NAV = [("", "Board"), ("calls/", "Ledger"), ("relook/", "Re-look"), ("calendar/", "Calendar"),
-       ("graveyard/", "Graveyard"), ("slips/", "Slips"), ("method/", "Method"), ("pricing/", "Pricing"),
+       ("graveyard/", "Graveyard"), ("slips/", "Slips"), ("method/", "Method"),
        ("lead.html", "Lead a mission")]
-
-PRICING_OFFERS = [
-    {
-        "slug": "graveyard_export",
-        "name": "Idea Locator Graveyard & Ripeness Dataset (CSV + JSON)",
-        "price": "29",
-        "price_label": "$29 one-time",
-        "interval": "one_time",
-        "summary": "Clean, schema-documented CSV + JSON archive of tracked startup categories, graveyard failures, funding totals, killing constraints, and dated ledger calls packaged for immediate analyst import.",
-        "cta": "Order Dataset ($29)",
-        "url": "https://buy.stripe.com/5kQ6oIe5A7c0h1qgAld7t0h",
-    },
-    {
-        "slug": "research_pro",
-        "name": "Idea Locator Founder & Investor Briefing",
-        "price": "19",
-        "price_label": "$19/month",
-        "interval": "month",
-        "summary": "Structured monthly digest summarizing verdict flips, approaching Federal Register and ClinicalTrials.gov milestones, newly logged ledger calls, and constraint threshold crossings.",
-        "cta": "Subscribe ($19/mo)",
-        "url": "https://buy.stripe.com/6oUeVebXsfIwbH63Nzd7t0i",
-    },
-    {
-        "slug": "category_dossier",
-        "name": "Idea Locator Custom Category Viability Dossier",
-        "price": "249",
-        "price_label": "$249 one-time",
-        "interval": "one_time",
-        "summary": "Bespoke primary-source ripeness memo applying the two-variable rule to a startup category of your choice: graveyard capital tally, killing-constraint audit, and falsifiable resolution criteria.",
-        "cta": "Commission Dossier ($249)",
-        "url": "https://buy.stripe.com/dRm8wQ1iO8g412s3Nzd7t0j",
-    },
-]
-
-
-def offer_catalog_ld(ctx):
-    items = []
-    for o in PRICING_OFFERS:
-        entry = {
-            "@type": "Offer",
-            "name": o["name"],
-            "url": o["url"],
-            "price": o["price"],
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-        }
-        if o["interval"] == "month":
-            entry["priceSpecification"] = {
-                "@type": "UnitPriceSpecification",
-                "price": o["price"],
-                "priceCurrency": "USD",
-                "unitCode": "MON",
-                "billingDuration": 1,
-            }
-        items.append(entry)
-    return {
-        "@context": "https://schema.org",
-        "@type": "OfferCatalog",
-        "name": "Idea Locator Datasets, Briefings & Custom Dossiers",
-        "url": ctx.base + "/pricing/",
-        "itemListElement": items,
-    }
-
-
-def pricing_cards_html():
-    cards = []
-    for o in PRICING_OFFERS:
-        cards.append(
-            '<li class="card">'
-            '<span class="cn">%s</span>'
-            '<p class="meta"><b>%s</b></p>'
-            '<p class="fine">%s</p>'
-            '<p class="cta"><a class="btn" href="%s" target="_blank" rel="nofollow noopener noreferrer" '
-            'data-vital-event="offer_clicked" data-vital-path="%s">%s →</a></p>'
-            '</li>'
-            % (esc(o["name"]), esc(o["price_label"]), esc(o["summary"]), esc(o["url"]), esc(o["url"]), esc(o["cta"]))
-        )
-    return '<ul class="cards">%s</ul>' % "".join(cards)
 
 
 def layout(pg, title, description, body, og_image=None, jsonld=None, noindex=False, body_class=""):
@@ -340,7 +262,6 @@ def layout(pg, title, description, body, og_image=None, jsonld=None, noindex=Fal
         head.append('<script type="application/ld+json">%s</script>'
                     % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
     head.append('<script defer src="https://rsio.org/vital.js" data-site="prophetventures.org"></script>')
-    head.append('<script defer src="https://rsio-capi.cuelayer.workers.dev/p.js?site=prophetventures.org"></script>')
     head.append("</head>")
     nav = "".join('<a href="%s"%s>%s</a>' % (pg.u(p), ' aria-current="page"' if p == pg.path else "", esc(n))
                   for p, n in NAV)
@@ -350,12 +271,12 @@ def layout(pg, title, description, body, og_image=None, jsonld=None, noindex=Fal
         '<footer class="site"><div class="wrap">'
         '<p><strong>%s</strong> keeps a public, dated, hash-chained record of calls on when failed startup categories '
         'become viable again. Built and refreshed by automation from public sources. '
-        '<a href="%s">About and method</a> · <a href="%s">Pricing</a> · <a href="%s">Lead a mission</a> · <a href="%s">Data downloads</a> · '
+        '<a href="%s">About and method</a> · <a href="%s">Lead a mission</a> · <a href="%s">Data downloads</a> · '
         '<a href="https://github.com/%s">Source on GitHub</a> · '
         '<a href="https://github.com/%s/issues/new?labels=correction&title=Correction">Report an error</a></p>'
         '<p class="fine">Research, not investment advice: nothing here recommends buying, selling or funding anything. '
         'Content CC BY 4.0, code MIT. Rebuilt %s · ledger head <code>%s</code>.</p>'
-        "</div></footer>" % (SITE_NAME, pg.u("about/"), pg.u("pricing/"), pg.u("lead.html"), pg.u("about/#data"), esc(ctx.repo), esc(ctx.repo),
+        "</div></footer>" % (SITE_NAME, pg.u("about/"), pg.u("lead.html"), pg.u("about/#data"), esc(ctx.repo), esc(ctx.repo),
                              esc(ctx.today), esc(short(ctx.head, 12))))
     scripts = '<script src="%s" defer></script>' % pg.u("assets/app.js?v=" + ctx.asset_v)
     return "".join(head) + '<body class="%s">%s<main id="main" class="wrap">%s</main>%s%s</body></html>' % (
@@ -618,20 +539,18 @@ def category_page(ctx, c, by_slug, view):
         '<article class="cat"><header class="cat-head"><p class="kicker">%s</p><h1>%s</h1>'
         '<p class="verdict-line">%s%s</p><p class="reason">%s</p></header>'
         '<section class="answer"><h2 class="sr">Short answer</h2><p>%s</p></section>%s%s%s%s%s%s%s%s%s'
-        '<section class="panel money" aria-label="Research access and mission stewardship">'
+        '<section class="panel" aria-label="Mission stewardship">'
         '<h2>Build or track this category</h2>'
         '<p class="fine">All 58 category verdicts and the hash-chained ledger remain free under CC BY 4.0. '
-        'Upgrade for packaged CSV/JSON datasets ($29), monthly founder briefings ($19/mo), or commission a dedicated viability dossier ($249) — '
-        'or step forward to launch a venture when the killing constraint crosses.</p>'
-        '<p class="cta"><a class="btn" href="%s" data-vital-event="offer_clicked" data-vital-path="/pricing/">Research Plans &amp; Stripe Checkout →</a> '
-        '<a class="btn ghost" href="%s">Lead a Mission (/lead) →</a> '
+        'Step forward to steward open category intelligence or launch a venture when the killing constraint crosses.</p>'
+        '<p class="cta"><a class="btn" href="%s">Lead a Mission (/lead) →</a> '
         '<a class="btn ghost" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="operator_applied">Apply via Cofoundathon →</a></p>'
         '</section>%s</article>'
         % (pg.u(""), esc(c["name"]), esc({"history": "Case file: a category that formed", "myth": "Myth check",
                                             "live": "Live call"}[c["kind"]]),
            esc(c["question"]), badge(v), since, esc(c["verdict_reason"]), esc(c["answer"]), facts_block(c),
            metric_block(pg, c), graveyard_block(c), winners_block(c), evidence_block(c), calls_block(pg, c, view),
-           fr_block(c), trials_block(c), share_block(pg, c), pg.u("pricing/"), pg.u("lead.html"), related))
+           fr_block(c), trials_block(c), share_block(pg, c), pg.u("lead.html"), related))
     ld = {
         "@context": "https://schema.org", "@type": "Article", "headline": c["title"], "description": c["answer"],
         "datePublished": c["_first_seen"], "dateModified": c["updated"], "url": pg.canonical,
@@ -777,10 +696,6 @@ def home_page(ctx, cats, view):
         '<section class="group" id="myths"><h2>Not timing failures <span class="count">%d</span></h2><p class="lede">Famous '
         "“too early” stories that fail the test. If a competitor succeeded at the same time, the enabler existed.</p>"
         '<ul class="cards">%s</ul></section>'
-        '<section class="panel" id="pricing"><h2>Research datasets, briefings &amp; dossiers</h2>'
-        '<p class="lede">The public ripeness board and hash-chained ledger remain free and open under CC BY 4.0. '
-        'Order packaged exports, recurring briefings, or a bespoke category dossier via direct Stripe Checkout, or view '
-        '<a href="%s">full pricing and FAQs</a>.</p>%s</section>'
         '<section class="panel" id="lead"><h2>Lead a mission or build a ripe category</h2>'
         '<p class="lede">Help map newly ripe startup categories, keep automated source feeds current, or step forward to '
         'operate in a market whose killing constraint just moved.</p>'
@@ -793,7 +708,7 @@ def home_page(ctx, cats, view):
         % (stats, pg.u("relook/"), pg.u("method/"), "".join(groups), len(hist),
            "".join(card(pg, c) for c in sorted(hist, key=lambda c: -c["_capital"])), len(myths),
            "".join(card(pg, c) for c in sorted(myths, key=lambda c: -c["_capital"])),
-           pg.u("pricing/"), pricing_cards_html(), pg.u("lead.html"), home_faq_html))
+           pg.u("lead.html"), home_faq_html))
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": ctx.base + "/",
            "description": TAGLINE},
           {"@context": "https://schema.org", "@type": "Dataset", "name": "Idea Locator ripeness board",
@@ -805,7 +720,7 @@ def home_page(ctx, cats, view):
                {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": ctx.base + "/data/board.json"},
                {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": ctx.base + "/data/graveyard.csv"},
                {"@type": "DataDownload", "encodingFormat": "application/jsonl", "contentUrl": ctx.base + "/ledger/chain.jsonl"}]},
-          offer_catalog_ld(ctx), home_faq_ld]
+          home_faq_ld]
     return pg, layout(pg, "Ripeness board: which dead startup categories are viable again",
                       "Dated, hash-chained calls on whether failed startup categories are ripe again: the constraint that "
                       "killed each one, the metric that moved since, and a sourced graveyard of funded companies.",
@@ -1166,90 +1081,6 @@ def asset_version():
     return h.hexdigest()[:10]
 
 
-def pricing_page(ctx):
-    pg = Page(ctx, "pricing/")
-    faqs = [
-        ("Does the public ripeness board remain free?",
-         "Yes. Every published category verdict, graveyard record, and hash-chained ledger entry on prophetventures.org remains free and open under CC BY 4.0."),
-        ("What is included in the paid research packages?",
-         "The $29 dataset delivers clean packaged CSV + JSON exports; the $19/month briefing sends monthly digests of verdict flips, regulatory dates, and threshold crossings; and the $249 dossier applies our two-variable ripeness rule to a startup category of your choice."),
-        ("Does purchasing a briefing or dossier change public verdicts or ledger calls?",
-         "Never. Registered calls are append-only and hash-chained, and category verdicts remain 100% independent of commercial orders. Research is not investment advice."),
-        ("How is billing handled?",
-         "All checkouts run securely through Stripe Checkout with instant receipts. Monthly briefings can be canceled anytime with zero lock-in."),
-    ]
-    faq_html = "".join(
-        "<details><summary><strong>%s</strong></summary><p>%s</p></details>" % (esc(q), esc(a))
-        for q, a in faqs
-    )
-    faq_ld = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
-            for q, a in faqs
-        ],
-    }
-    crumbs = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Board", "item": ctx.base + "/"},
-            {"@type": "ListItem", "position": 2, "name": "Pricing", "item": pg.canonical},
-        ],
-    }
-    compare_rows = [
-        ("58 Category Verdicts &amp; Call Ledger", "Included (CC BY 4.0)", "Included", "Included", "Included"),
-        ("Monthly Verdict Flip &amp; Catalyst Digest", "Manual web check", "Included", "—", "Included"),
-        ("Packaged Graveyard CSV + Board JSON Export", "Single files", "Archive access", "Bundled release", "Bundled + custom"),
-        ("Custom Category Viability &amp; Constraint Dossier", "—", "—", "—", "Bespoke report"),
-        ("Billing &amp; Editorial Independence", "Free forever", "Stripe monthly", "One-time Stripe", "One-time Stripe"),
-    ]
-    compare_html = "".join(
-        "<tr><th scope=\"row\">%s</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % r
-        for r in compare_rows
-    )
-    sticky_html = (
-        '<aside class="sticky-bar" id="sticky-bar" aria-label="Quick checkout bar"><div class="wrap">'
-        '<span><strong>Direct Stripe Checkout</strong> · Monthly Briefing ($19/mo) &amp; Ripeness Dataset ($29)</span>'
-        '<div class="sticky-actions">'
-        '<a class="btn" href="%s" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="offer_clicked" data-vital-path="%s">Briefing — $19/mo</a>'
-        '<a class="btn ghost" href="%s" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="offer_clicked" data-vital-path="%s">Dataset — $29</a>'
-        '<a class="btn ghost" href="%s">Steward Tracks</a>'
-        '<button type="button" class="sticky-close" id="sticky-close" aria-label="Dismiss checkout bar">×</button>'
-        '</div></div></aside>'
-        '<script>(function(){var k="il_pricing_bar_closed",b=document.getElementById("sticky-bar"),x=document.getElementById("sticky-close");'
-        'if(!b||!x)return;try{if(sessionStorage.getItem(k)==="1"){b.hidden=true;return;}}catch(e){}'
-        'x.addEventListener("click",function(){b.hidden=true;try{sessionStorage.setItem(k,"1");}catch(e){}});})();</script>'
-        % (esc(PRICING_OFFERS[1]["url"]), esc(PRICING_OFFERS[1]["url"]),
-           esc(PRICING_OFFERS[0]["url"]), esc(PRICING_OFFERS[0]["url"]), pg.u("lead.html"))
-    )
-    body = (
-        '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">Board</a> › Pricing</nav>'
-        '<div class="proof-strip"><span><strong>CC BY 4.0 Public Board</strong> · Hash-chained call ledger · Zero cookies</span>'
-        '<span>Stripe Checkout · Cancel anytime · <a href="%s">Lead a mission →</a></span></div>'
-        '<section class="hero"><h1>Pricing: Datasets, Briefings &amp; Viability Dossiers</h1>'
-        '<p class="sub">The public ripeness board and hash-chained call ledger stay free under CC BY 4.0. '
-        'Order packaged exports, recurring briefings, or a bespoke category viability dossier directly via Stripe Checkout.</p></section>'
-        '<section class="panel"><h2>Available Research Packages</h2>%s</section>'
-        '<section class="panel"><h2>Compare Public Board vs. Paid Research Packages</h2>'
-        '<div class="scroll"><table class="compare-table"><thead><tr><th>Capability</th><th>Public Board ($0)</th><th>Monthly Briefing ($19/mo)</th><th>Dataset ($29)</th><th>Custom Dossier ($249)</th></tr></thead>'
-        '<tbody>%s</tbody></table></div></section>'
-        '<section class="panel"><h2>Step Up as a Founding Operator or Steward</h2>'
-        '<p class="fine">Ready to execute on a newly ripe category instead of just tracking it? Apply through RSIO Vision or Persist Cofoundathon.</p>'
-        '<p class="cta"><a class="btn" href="%s">Open Steward Tracks (/lead) →</a></p></section>'
-        '<section class="panel" id="faq"><h2>Pricing &amp; Independence FAQ</h2>%s</section>%s'
-        % (pg.u(""), pg.u("lead.html"), pricing_cards_html(), compare_html, pg.u("lead.html"), faq_html, sticky_html)
-    )
-    return pg, layout(
-        pg,
-        "Pricing — Datasets, Briefings & Viability Dossiers",
-        "Order the Idea Locator Graveyard & Ripeness Dataset ($29), subscribe to the Founder & Investor Briefing ($19/mo), or commission a Custom Category Viability Dossier ($249).",
-        body,
-        jsonld=[offer_catalog_ld(ctx), faq_ld, crumbs],
-    )
-
-
 def lead_page(ctx):
     pg = Page(ctx, "lead.html")
     tracks = [
@@ -1321,22 +1152,8 @@ def lead_page(ctx):
         "url": pg.canonical,
         "description": "Steward a startup category research track, maintain public ripeness pipelines, or apply as a founding operator via RSIO Vision and Persist Cofoundathon.",
     }
-    sticky_lead = (
-        '<aside class="sticky-bar" id="sticky-bar" aria-label="Steward application bar"><div class="wrap">'
-        '<span><strong>Lead a Ripe Category Mission</strong> · Research stewards &amp; founding operators</span>'
-        '<div class="sticky-actions">'
-        '<a class="btn" href="https://rsio.org/vision#join" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="operator_applied">Join RSIO Vision</a>'
-        '<a class="btn ghost" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="operator_applied">Apply Cofoundathon</a>'
-        '<button type="button" class="sticky-close" id="sticky-close" aria-label="Dismiss steward bar">×</button>'
-        '</div></div></aside>'
-        '<script>(function(){var k="il_lead_bar_closed",b=document.getElementById("sticky-bar"),x=document.getElementById("sticky-close");'
-        'if(!b||!x)return;try{if(sessionStorage.getItem(k)==="1"){b.hidden=true;return;}}catch(e){}'
-        'x.addEventListener("click",function(){b.hidden=true;try{sessionStorage.setItem(k,"1");}catch(e){}});})();</script>'
-    )
     body = (
         '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">Board</a> › Lead a mission</nav>'
-        '<div class="proof-strip"><span><strong>Hash-Chained Category Intelligence</strong> · MIT Code + CC BY 4.0 Data · Zero cookies</span>'
-        '<span>Looking for packaged exports or briefings? <a href="%s">View Pricing →</a></span></div>'
         '<section class="hero"><h1>Lead a Mission: Steward Research or Build a Ripe Category</h1>'
         '<p class="sub">Prophet Ventures (Idea Locator) tracks when previously impossible startup categories become viable. '
         'Step up to steward open category intelligence, expand public metric automation, or apply as a founding operator.</p>'
@@ -1345,12 +1162,8 @@ def lead_page(ctx):
         '<a class="btn" href="https://persist.org/apply-to-cofoundathon" target="_blank" rel="nofollow noopener noreferrer" '
         'data-vital-event="operator_applied">Apply to Cofoundathon →</a></p></section>'
         '<section class="panel"><h2>Steward &amp; Operator Tracks</h2><ul class="cards">%s</ul></section>'
-        '<section class="panel money"><h2>Commercial Datasets, Briefings &amp; Viability Dossiers</h2>'
-        '<p class="fine">Want packaged CSV/JSON exports ($29), monthly verdict-flip briefings ($19/mo), or a custom category viability dossier ($249)? Order directly via Stripe Checkout.</p>'
-        '<p class="cta"><a class="btn" href="%s" target="_blank" rel="nofollow noopener noreferrer" data-vital-event="offer_clicked" data-vital-path="%s">Subscribe Briefing ($19/mo) →</a> '
-        '<a class="btn ghost" href="%s">Compare All Plans →</a></p></section>'
-        '<section class="panel" id="faq"><h2>Mission Leadership FAQ</h2>%s</section>%s'
-        % (pg.u(""), pg.u("pricing/"), tracks_html, esc(PRICING_OFFERS[1]["url"]), esc(PRICING_OFFERS[1]["url"]), pg.u("pricing/"), faq_html, sticky_lead)
+        '<section class="panel" id="faq"><h2>Mission Leadership FAQ</h2>%s</section>'
+        % (pg.u(""), tracks_html, faq_html)
     )
     return pg, layout(
         pg,
@@ -1399,7 +1212,6 @@ def build(out=None, today=None, quiet=False, ledger_path=None):
     emit(ctx, *static_page(ctx, "about/", "about.html", "About Idea Locator",
                            "What the Idea Locator ripeness board is, who runs it, how it stays honest, and how to download or "
                            "correct the data."))
-    emit(ctx, *pricing_page(ctx))
     emit(ctx, *lead_page(ctx))
     pg404, html404 = not_found(ctx)
     emit(ctx, pg404, html404, sitemap=False)
@@ -1452,7 +1264,6 @@ def build(out=None, today=None, quiet=False, ledger_path=None):
         "- [Slip Corpus](%s/slips/): Empirical schedule slippage across infrastructure and regulatory commitments." % ctx.base,
         "- [Method](%s/method/): How the ripeness rule was backtested and where it failed." % ctx.base,
         "- [About & Data](%s/about/): Governance, license (CC BY 4.0 content, MIT code), and data downloads." % ctx.base,
-        "- [Pricing & Packages](%s/pricing/): Packaged datasets ($29), monthly briefings ($19/mo), and custom category dossiers ($249)." % ctx.base,
         "- [Lead a Mission](%s/lead): Apply to steward category ripeness research, automation pipelines, or venture builds." % ctx.base,
         "",
         "## Machine-Readable Data",
@@ -1474,8 +1285,8 @@ def build(out=None, today=None, quiet=False, ledger_path=None):
     write(ctx, "llms.txt", "\n".join(llms_lines) + "\n")
     write(ctx, "urls.txt", "\n".join(u for u, _ in ctx.urls) + "\n")
     write(ctx, ".nojekyll", "")
-    write(ctx, ".well-known/mcp.json", json.dumps({'name': 'prophetventures-mcp', 'title': 'Prophet Ventures Ripeness Board MCP', 'version': '1.0.0', 'description': 'Query the live Idea Locator startup category ripeness board and hash-chained prediction ledger.', 'protocolVersion': '2025-03-26', 'transport': 'streamable-http', 'mcp_endpoint': 'https://rsio-portfolio-mcp.cuelayer.workers.dev/prophetventures/mcp', 'endpoint': 'https://rsio-portfolio-mcp.cuelayer.workers.dev/prophetventures/mcp', 'website_url': 'https://prophetventures.org', 'pricing_url': 'https://prophetventures.org/pricing', 'llms_txt': 'https://prophetventures.org/llms.txt', 'server_card': 'https://prophetventures.org/.well-known/mcp/server-card.json', 'server_json': 'https://prophetventures.org/server.json', 'repository': 'https://github.com/FlicLabs/persist-portfolio-mcp', 'authentication': {'type': 'none'}, 'capabilities': {'tools': {'listChanged': False}}, 'tools': [{'name': 'query_ripeness_board', 'description': 'Fetch live startup category ripeness calls (58 categories) from prophetventures.org/data/board.json with optional keyword or kind filter.'}, {'name': 'read_prediction_ledger', 'description': 'Fetch latest hash-chained prediction entries from prophetventures.org/ledger/chain.jsonl.'}, {'name': 'get_pricing_and_checkout', 'description': 'Return verified Prophet Ventures (Idea Locator) plans, exact USD pricing, billing intervals, and direct Stripe Checkout or official pricing URLs.'}, {'name': 'read_llms_guide', 'description': 'Fetch live documentation and structured overview from https://prophetventures.org/llms.txt (or homepage summary if llms.txt is unavailable).'}, {'name': 'search_prophetventures_pages', 'description': 'Fetch live public URLs from https://prophetventures.org/sitemap.xml and optionally filter by keyword.'}, {'name': 'fetch_page_summary', 'description': 'Fetch any public HTTPS page on https://prophetventures.org (relative path or allowed canonical URL) and extract its title, description, headings, Stripe links, and clean text excerpt.'}]}, indent=2) + "\n")
-    write(ctx, ".well-known/mcp/server-card.json", json.dumps({'schemaVersion': '1.0', 'serverInfo': {'name': 'prophetventures-mcp', 'title': 'Prophet Ventures Ripeness Board MCP', 'version': '1.0.0'}, 'description': 'Query the live Idea Locator startup category ripeness board and hash-chained prediction ledger.', 'transport': {'type': 'streamable-http', 'endpoint': 'https://rsio-portfolio-mcp.cuelayer.workers.dev/prophetventures/mcp', 'protocolVersion': '2025-03-26'}, 'authentication': {'required': False, 'type': 'none'}, 'capabilities': {'tools': {'listChanged': False}}, 'websiteUrl': 'https://prophetventures.org', 'documentationUrl': 'https://prophetventures.org/llms.txt', 'repositoryUrl': 'https://github.com/FlicLabs/persist-portfolio-mcp', 'tools': [{'name': 'query_ripeness_board', 'title': 'Query Startup Category Ripeness Board', 'description': 'Fetch live startup category ripeness calls (58 categories) from prophetventures.org/data/board.json with optional keyword or kind filter.'}, {'name': 'read_prediction_ledger', 'title': 'Read Verifiable Prediction Chain Ledger', 'description': 'Fetch latest hash-chained prediction entries from prophetventures.org/ledger/chain.jsonl.'}, {'name': 'get_pricing_and_checkout', 'title': 'Get Prophet Ventures (Idea Locator) Verified Pricing & Checkout Links', 'description': 'Return verified Prophet Ventures (Idea Locator) plans, exact USD pricing, billing intervals, and direct Stripe Checkout or official pricing URLs.'}, {'name': 'read_llms_guide', 'title': 'Read Prophet Ventures (Idea Locator) Live LLMs Guide', 'description': 'Fetch live documentation and structured overview from https://prophetventures.org/llms.txt (or homepage summary if llms.txt is unavailable).'}, {'name': 'search_prophetventures_pages', 'title': 'Search Prophet Ventures (Idea Locator) Indexed Public Pages', 'description': 'Fetch live public URLs from https://prophetventures.org/sitemap.xml and optionally filter by keyword.'}, {'name': 'fetch_page_summary', 'title': 'Fetch Prophet Ventures (Idea Locator) Page Summary', 'description': 'Fetch any public HTTPS page on https://prophetventures.org (relative path or allowed canonical URL) and extract its title, description, headings, Stripe links, and clean text excerpt.'}]}, indent=2) + "\n")
+    write(ctx, ".well-known/mcp.json", json.dumps({'name': 'prophetventures-mcp', 'title': 'Prophet Ventures Ripeness Board MCP', 'version': '1.0.0', 'description': 'Query the live Idea Locator startup category ripeness board and hash-chained prediction ledger.', 'protocolVersion': '2025-03-26', 'transport': 'streamable-http', 'mcp_endpoint': 'https://rsio-portfolio-mcp.cuelayer.workers.dev/prophetventures/mcp', 'endpoint': 'https://rsio-portfolio-mcp.cuelayer.workers.dev/prophetventures/mcp', 'website_url': 'https://prophetventures.org', 'llms_txt': 'https://prophetventures.org/llms.txt', 'server_card': 'https://prophetventures.org/.well-known/mcp/server-card.json', 'server_json': 'https://prophetventures.org/server.json', 'repository': 'https://github.com/FlicLabs/persist-portfolio-mcp', 'authentication': {'type': 'none'}, 'capabilities': {'tools': {'listChanged': False}}, 'tools': [{'name': 'query_ripeness_board', 'description': 'Fetch live startup category ripeness calls (58 categories) from prophetventures.org/data/board.json with optional keyword or kind filter.'}, {'name': 'read_prediction_ledger', 'description': 'Fetch latest hash-chained prediction entries from prophetventures.org/ledger/chain.jsonl.'}, {'name': 'read_llms_guide', 'description': 'Fetch live documentation and structured overview from https://prophetventures.org/llms.txt (or homepage summary if llms.txt is unavailable).'}, {'name': 'search_prophetventures_pages', 'description': 'Fetch live public URLs from https://prophetventures.org/sitemap.xml and optionally filter by keyword.'}, {'name': 'fetch_page_summary', 'description': 'Fetch any public HTTPS page on https://prophetventures.org (relative path or allowed canonical URL) and extract its title, description, headings, and clean text excerpt.'}]}, indent=2) + "\n")
+    write(ctx, ".well-known/mcp/server-card.json", json.dumps({'schemaVersion': '1.0', 'serverInfo': {'name': 'prophetventures-mcp', 'title': 'Prophet Ventures Ripeness Board MCP', 'version': '1.0.0'}, 'description': 'Query the live Idea Locator startup category ripeness board and hash-chained prediction ledger.', 'transport': {'type': 'streamable-http', 'endpoint': 'https://rsio-portfolio-mcp.cuelayer.workers.dev/prophetventures/mcp', 'protocolVersion': '2025-03-26'}, 'authentication': {'required': False, 'type': 'none'}, 'capabilities': {'tools': {'listChanged': False}}, 'websiteUrl': 'https://prophetventures.org', 'documentationUrl': 'https://prophetventures.org/llms.txt', 'repositoryUrl': 'https://github.com/FlicLabs/persist-portfolio-mcp', 'tools': [{'name': 'query_ripeness_board', 'title': 'Query Startup Category Ripeness Board', 'description': 'Fetch live startup category ripeness calls (58 categories) from prophetventures.org/data/board.json with optional keyword or kind filter.'}, {'name': 'read_prediction_ledger', 'title': 'Read Verifiable Prediction Chain Ledger', 'description': 'Fetch latest hash-chained prediction entries from prophetventures.org/ledger/chain.jsonl.'}, {'name': 'read_llms_guide', 'title': 'Read Prophet Ventures (Idea Locator) Live LLMs Guide', 'description': 'Fetch live documentation and structured overview from https://prophetventures.org/llms.txt (or homepage summary if llms.txt is unavailable).'}, {'name': 'search_prophetventures_pages', 'title': 'Search Prophet Ventures (Idea Locator) Indexed Public Pages', 'description': 'Fetch live public URLs from https://prophetventures.org/sitemap.xml and optionally filter by keyword.'}, {'name': 'fetch_page_summary', 'title': 'Fetch Prophet Ventures (Idea Locator) Page Summary', 'description': 'Fetch any public HTTPS page on https://prophetventures.org (relative path or allowed canonical URL) and extract its title, description, headings, and clean text excerpt.'}]}, indent=2) + "\n")
     write(ctx, "server.json", json.dumps({'$schema': 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json', 'name': 'io.github.fliclabs/prophetventures', 'title': 'Prophet Ventures Ripeness Board MCP', 'description': 'Query the live Idea Locator startup category ripeness board and hash-chained prediction ledger.', 'version': '1.0.0', 'websiteUrl': 'https://prophetventures.org', 'repository': {'url': 'https://github.com/FlicLabs/persist-portfolio-mcp', 'source': 'github'}, 'icons': [{'src': 'https://prophetventures.org/favicon.ico', 'mimeType': 'image/x-icon'}], 'remotes': [{'type': 'streamable-http', 'url': 'https://rsio-portfolio-mcp.cuelayer.workers.dev/prophetventures/mcp'}]}, indent=2) + "\n")
     if not quiet:
         print("built %d pages (%d categories, %d ledger entries) into %s" % (len(ctx.urls), len(cats), len(entries), ctx.out))
