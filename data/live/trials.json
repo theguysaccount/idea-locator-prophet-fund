@@ -1,6 +1,6 @@
 {
  "status": "ok",
- "fetched": "2026-12-15T01:45:41Z",
+ "fetched": "2026-12-21T15:23:33Z",
  "errors": [],
  "by_category": {
   "implantable-bci": [
@@ -8,7 +8,7 @@
     "nct": "NCT07990801",
     "title": "Safety and Effectiveness of the Neuralink N1 Brain-Computer Interface for Neural Control of External Devices",
     "official_title": "LINK Pivotal Study: Safety and Effectiveness of the Neuralink N1 Brain-Computer Interface for Neural Control of External Devices",
-    "status": "NOT_YET_RECRUITING",
+    "status": "RECRUITING",
     "sponsor": "Neuralink Corp",
     "first_posted": "2026-12-14",
     "start": "2026-11",

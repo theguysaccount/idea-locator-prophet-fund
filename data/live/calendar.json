@@ -1,8 +1,54 @@
 {
  "status": "ok",
- "fetched": "2026-12-15T01:45:39Z",
+ "fetched": "2026-12-21T15:23:31Z",
  "errors": [],
  "items": [
+  {
+   "document_number": "2026-25489",
+   "title": "Advisory Committee on Reactor Safeguards; Correction",
+   "type": "Proposed Rule",
+   "action": "Proposed rule; correction.",
+   "agencies": [
+    "Nuclear Regulatory Commission"
+   ],
+   "publication_date": "2026-12-15",
+   "effective_on": "2026-12-15",
+   "comments_close_on": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25489/advisory-committee-on-reactor-safeguards-correction",
+   "rins": [
+    "3150-AL43"
+   ],
+   "dockets": [
+    "NRC-2025-0974"
+   ],
+   "significant": null,
+   "categories": [
+    "advanced-nuclear-smr"
+   ]
+  },
+  {
+   "document_number": "2026-25488",
+   "title": "Advisory Committee on Reactor Safeguards; Correction",
+   "type": "Rule",
+   "action": "Direct final rule; correction.",
+   "agencies": [
+    "Nuclear Regulatory Commission"
+   ],
+   "publication_date": "2026-12-15",
+   "effective_on": "2027-02-01",
+   "comments_close_on": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25488/advisory-committee-on-reactor-safeguards-correction",
+   "rins": [
+    "3150-AL43"
+   ],
+   "dockets": [
+    "NRC-2025-0974"
+   ],
+   "significant": null,
+   "categories": [
+    "advanced-nuclear-smr"
+   ]
+  },
   {
    "document_number": "2026-25048",
    "title": "Transparency in Property Broker Transactions",
@@ -1240,52 +1286,6 @@
    ]
   },
   {
-   "document_number": "2026-06049",
-   "title": "Categorical Exclusions From Environmental Review",
-   "type": "Rule",
-   "action": "Final rule.",
-   "agencies": [
-    "Nuclear Regulatory Commission"
-   ],
-   "publication_date": "2026-03-30",
-   "effective_on": "2026-04-29",
-   "comments_close_on": null,
-   "html_url": "https://www.federalregister.gov/documents/2026/03/30/2026-06049/categorical-exclusions-from-environmental-review",
-   "rins": [
-    "3150-AK54"
-   ],
-   "dockets": [
-    "NRC-2018-0300"
-   ],
-   "significant": false,
-   "categories": [
-    "advanced-nuclear-smr"
-   ]
-  },
-  {
-   "document_number": "2026-06048",
-   "title": "Risk-Informed, Technology-Inclusive Regulatory Framework for Advanced Reactors",
-   "type": "Rule",
-   "action": "Final rule.",
-   "agencies": [
-    "Nuclear Regulatory Commission"
-   ],
-   "publication_date": "2026-03-30",
-   "effective_on": "2026-04-29",
-   "comments_close_on": null,
-   "html_url": "https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors",
-   "rins": [
-    "3150-AK31"
-   ],
-   "dockets": [
-    "NRC-2019-0062"
-   ],
-   "significant": true,
-   "categories": [
-    "advanced-nuclear-smr"
-   ]
-  },
-  {
    "document_number": "2026-05024",
    "title": "Federal Motor Vehicle Safety Standards; Modernization of FMVSS No. 102 To Accommodate ADS-Equipped Vehicles",
    "type": "Proposed Rule",
@@ -1836,153 +1836,30 @@
   }
  ],
  "by_category": {
-  "software-freight-brokerage": [
-   {
-    "document_number": "2026-25048",
-    "title": "Transparency in Property Broker Transactions",
-    "type": "Proposed Rule",
-    "action": "Supplemental notice of proposed rulemaking (SNPRM).",
-    "agencies": [
-     "Transportation Department",
-     "Federal Motor Carrier Safety Administration"
-    ],
-    "publication_date": "2026-12-10",
-    "effective_on": null,
-    "comments_close_on": "2027-02-08",
-    "html_url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
-    "rins": [
-     "2126-AC63"
-    ],
-    "dockets": [
-     "Docket No. FMCSA-2023-0257"
-    ],
-    "significant": false,
-    "categories": [
-     "software-freight-brokerage"
-    ]
-   },
-   {
-    "document_number": "2026-17893",
-    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Transportation Department",
-     "Federal Motor Carrier Safety Administration"
-    ],
-    "publication_date": "2026-09-01",
-    "effective_on": "2026-10-01",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/09/01/2026-17893/fees-for-the-unified-carrier-registration-plan-and-agreement",
-    "rins": [
-     "2126-AC72"
-    ],
-    "dockets": [
-     "Docket No. FMCSA-2025-0655"
-    ],
-    "significant": false,
-    "categories": [
-     "software-freight-brokerage"
-    ]
-   },
-   {
-    "document_number": "2026-14701",
-    "title": "General Technical, Organizational, Conforming, and Correcting Amendments to the Federal Motor Carrier Safety Regulations",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Transportation Department",
-     "Federal Motor Carrier Safety Administration"
-    ],
-    "publication_date": "2026-07-21",
-    "effective_on": "2026-07-21",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/07/21/2026-14701/general-technical-organizational-conforming-and-correcting-amendments-to-the-federal-motor-carrier",
-    "rins": [
-     "2126-AC75"
-    ],
-    "dockets": [
-     "Docket No. FMCSA-2025-0754"
-    ],
-    "significant": false,
-    "categories": [
-     "software-freight-brokerage"
-    ]
-   },
-   {
-    "document_number": "2026-08498",
-    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
-    "type": "Proposed Rule",
-    "action": "Notice of proposed rulemaking (NPRM); extension of comment period.",
-    "agencies": [
-     "Transportation Department",
-     "Federal Motor Carrier Safety Administration"
-    ],
-    "publication_date": "2026-05-01",
-    "effective_on": null,
-    "comments_close_on": "2026-05-26",
-    "html_url": "https://www.federalregister.gov/documents/2026/05/01/2026-08498/fees-for-the-unified-carrier-registration-plan-and-agreement",
-    "rins": [
-     "2126-AC72"
-    ],
-    "dockets": [
-     "Docket No. FMCSA-2025-0655"
-    ],
-    "significant": false,
-    "categories": [
-     "software-freight-brokerage"
-    ]
-   },
-   {
-    "document_number": "2026-06726",
-    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
-    "type": "Proposed Rule",
-    "action": "Notice of proposed rulemaking (NPRM).",
-    "agencies": [
-     "Transportation Department",
-     "Federal Motor Carrier Safety Administration"
-    ],
-    "publication_date": "2026-04-07",
-    "effective_on": null,
-    "comments_close_on": "2026-05-07",
-    "html_url": "https://www.federalregister.gov/documents/2026/04/07/2026-06726/fees-for-the-unified-carrier-registration-plan-and-agreement",
-    "rins": [
-     "2126-AC72"
-    ],
-    "dockets": [
-     "Docket No. FMCSA-2025-0655"
-    ],
-    "significant": false,
-    "categories": [
-     "software-freight-brokerage"
-    ]
-   },
-   {
-    "document_number": "2026-03266",
-    "title": "Removal of Obsolete References to “Water Carriers”",
-    "type": "Rule",
-    "action": "Final rule.",
-    "agencies": [
-     "Transportation Department",
-     "Federal Motor Carrier Safety Administration"
-    ],
-    "publication_date": "2026-02-19",
-    "effective_on": "2026-03-23",
-    "comments_close_on": "2026-03-23",
-    "html_url": "https://www.federalregister.gov/documents/2026/02/19/2026-03266/removal-of-obsolete-references-to-water-carriers",
-    "rins": [
-     "2126-AC86"
-    ],
-    "dockets": [
-     "Docket No. FMCSA-2025-0112"
-    ],
-    "significant": false,
-    "categories": [
-     "software-freight-brokerage"
-    ]
-   }
-  ],
   "advanced-nuclear-smr": [
+   {
+    "document_number": "2026-25488",
+    "title": "Advisory Committee on Reactor Safeguards; Correction",
+    "type": "Rule",
+    "action": "Direct final rule; correction.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-12-15",
+    "effective_on": "2027-02-01",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25488/advisory-committee-on-reactor-safeguards-correction",
+    "rins": [
+     "3150-AL43"
+    ],
+    "dockets": [
+     "NRC-2025-0974"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
    {
     "document_number": "2026-23343",
     "title": "Advisory Committee on Reactor Safeguards Functions",
@@ -2007,17 +1884,17 @@
     ]
    },
    {
-    "document_number": "2026-23342",
-    "title": "Advisory Committee on Reactor Safeguards Functions",
+    "document_number": "2026-25489",
+    "title": "Advisory Committee on Reactor Safeguards; Correction",
     "type": "Proposed Rule",
-    "action": "Proposed rule.",
+    "action": "Proposed rule; correction.",
     "agencies": [
      "Nuclear Regulatory Commission"
     ],
-    "publication_date": "2026-11-17",
-    "effective_on": null,
-    "comments_close_on": "2026-12-17",
-    "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23342/advisory-committee-on-reactor-safeguards-functions",
+    "publication_date": "2026-12-15",
+    "effective_on": "2026-12-15",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25489/advisory-committee-on-reactor-safeguards-correction",
     "rins": [
      "3150-AL43"
     ],
@@ -2046,6 +1923,29 @@
     ],
     "dockets": [
      "NRC-2026-2377"
+    ],
+    "significant": null,
+    "categories": [
+     "advanced-nuclear-smr"
+    ]
+   },
+   {
+    "document_number": "2026-23342",
+    "title": "Advisory Committee on Reactor Safeguards Functions",
+    "type": "Proposed Rule",
+    "action": "Proposed rule.",
+    "agencies": [
+     "Nuclear Regulatory Commission"
+    ],
+    "publication_date": "2026-11-17",
+    "effective_on": null,
+    "comments_close_on": "2026-12-17",
+    "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23342/advisory-committee-on-reactor-safeguards-functions",
+    "rins": [
+     "3150-AL43"
+    ],
+    "dockets": [
+     "NRC-2025-0974"
     ],
     "significant": null,
     "categories": [
@@ -2400,51 +2300,151 @@
     "categories": [
      "advanced-nuclear-smr"
     ]
-   },
+   }
+  ],
+  "software-freight-brokerage": [
    {
-    "document_number": "2026-06049",
-    "title": "Categorical Exclusions From Environmental Review",
-    "type": "Rule",
-    "action": "Final rule.",
+    "document_number": "2026-25048",
+    "title": "Transparency in Property Broker Transactions",
+    "type": "Proposed Rule",
+    "action": "Supplemental notice of proposed rulemaking (SNPRM).",
     "agencies": [
-     "Nuclear Regulatory Commission"
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
     ],
-    "publication_date": "2026-03-30",
-    "effective_on": "2026-04-29",
-    "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/03/30/2026-06049/categorical-exclusions-from-environmental-review",
+    "publication_date": "2026-12-10",
+    "effective_on": null,
+    "comments_close_on": "2027-02-08",
+    "html_url": "https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions",
     "rins": [
-     "3150-AK54"
+     "2126-AC63"
     ],
     "dockets": [
-     "NRC-2018-0300"
+     "Docket No. FMCSA-2023-0257"
     ],
     "significant": false,
     "categories": [
-     "advanced-nuclear-smr"
+     "software-freight-brokerage"
     ]
    },
    {
-    "document_number": "2026-06048",
-    "title": "Risk-Informed, Technology-Inclusive Regulatory Framework for Advanced Reactors",
+    "document_number": "2026-17893",
+    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
     "type": "Rule",
     "action": "Final rule.",
     "agencies": [
-     "Nuclear Regulatory Commission"
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
     ],
-    "publication_date": "2026-03-30",
-    "effective_on": "2026-04-29",
+    "publication_date": "2026-09-01",
+    "effective_on": "2026-10-01",
     "comments_close_on": null,
-    "html_url": "https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors",
+    "html_url": "https://www.federalregister.gov/documents/2026/09/01/2026-17893/fees-for-the-unified-carrier-registration-plan-and-agreement",
     "rins": [
-     "3150-AK31"
+     "2126-AC72"
     ],
     "dockets": [
-     "NRC-2019-0062"
+     "Docket No. FMCSA-2025-0655"
     ],
-    "significant": true,
+    "significant": false,
     "categories": [
-     "advanced-nuclear-smr"
+     "software-freight-brokerage"
+    ]
+   },
+   {
+    "document_number": "2026-14701",
+    "title": "General Technical, Organizational, Conforming, and Correcting Amendments to the Federal Motor Carrier Safety Regulations",
+    "type": "Rule",
+    "action": "Final rule.",
+    "agencies": [
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
+    ],
+    "publication_date": "2026-07-21",
+    "effective_on": "2026-07-21",
+    "comments_close_on": null,
+    "html_url": "https://www.federalregister.gov/documents/2026/07/21/2026-14701/general-technical-organizational-conforming-and-correcting-amendments-to-the-federal-motor-carrier",
+    "rins": [
+     "2126-AC75"
+    ],
+    "dockets": [
+     "Docket No. FMCSA-2025-0754"
+    ],
+    "significant": false,
+    "categories": [
+     "software-freight-brokerage"
+    ]
+   },
+   {
+    "document_number": "2026-08498",
+    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
+    "type": "Proposed Rule",
+    "action": "Notice of proposed rulemaking (NPRM); extension of comment period.",
+    "agencies": [
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
+    ],
+    "publication_date": "2026-05-01",
+    "effective_on": null,
+    "comments_close_on": "2026-05-26",
+    "html_url": "https://www.federalregister.gov/documents/2026/05/01/2026-08498/fees-for-the-unified-carrier-registration-plan-and-agreement",
+    "rins": [
+     "2126-AC72"
+    ],
+    "dockets": [
+     "Docket No. FMCSA-2025-0655"
+    ],
+    "significant": false,
+    "categories": [
+     "software-freight-brokerage"
+    ]
+   },
+   {
+    "document_number": "2026-06726",
+    "title": "Fees for the Unified Carrier Registration Plan and Agreement",
+    "type": "Proposed Rule",
+    "action": "Notice of proposed rulemaking (NPRM).",
+    "agencies": [
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
+    ],
+    "publication_date": "2026-04-07",
+    "effective_on": null,
+    "comments_close_on": "2026-05-07",
+    "html_url": "https://www.federalregister.gov/documents/2026/04/07/2026-06726/fees-for-the-unified-carrier-registration-plan-and-agreement",
+    "rins": [
+     "2126-AC72"
+    ],
+    "dockets": [
+     "Docket No. FMCSA-2025-0655"
+    ],
+    "significant": false,
+    "categories": [
+     "software-freight-brokerage"
+    ]
+   },
+   {
+    "document_number": "2026-03266",
+    "title": "Removal of Obsolete References to “Water Carriers”",
+    "type": "Rule",
+    "action": "Final rule.",
+    "agencies": [
+     "Transportation Department",
+     "Federal Motor Carrier Safety Administration"
+    ],
+    "publication_date": "2026-02-19",
+    "effective_on": "2026-03-23",
+    "comments_close_on": "2026-03-23",
+    "html_url": "https://www.federalregister.gov/documents/2026/02/19/2026-03266/removal-of-obsolete-references-to-water-carriers",
+    "rins": [
+     "2126-AC86"
+    ],
+    "dockets": [
+     "Docket No. FMCSA-2025-0112"
+    ],
+    "significant": false,
+    "categories": [
+     "software-freight-brokerage"
     ]
    }
   ],
